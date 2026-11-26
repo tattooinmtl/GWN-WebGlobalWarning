@@ -1,16 +1,36 @@
 {
-  "updated": "2026-11-25T09:55:15Z",
+  "updated": "2026-11-26T09:58:59Z",
   "source": "daily X scan",
   "markers": [
     {
+      "id": "x-2026-11-26-storm-nyc-nj-emergency",
+      "title": "Thanksgiving nor'easter: New York (NYC, Long Island, Westchester) and all of New Jersey under states of emergency; gusts 60–70 mph, coastal flooding, outages; Macy's parade postponed",
+      "lat": 40.71,
+      "lon": -74.0,
+      "level": "red",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2125785958830211198",
+      "time": "2026-11-26T02:57:22Z"
+    },
+    {
       "id": "x-2026-11-25-fire-flinders-island",
-      "title": "Tasmania: out-of-control lightning-sparked bushfire on Flinders Island grows to ~10,000 ha; emergency warnings, evacuations by police boat, structures lost",
+      "title": "Tasmania: out-of-control bushfire on Flinders Island has burned ~14,500 ha; at least six homes damaged or destroyed, emergency warnings remain, powerlines down (Tasmania Fire Service)",
       "lat": -40.0,
       "lon": 148.05,
       "level": "red",
       "type": "fire",
-      "source_url": "https://x.com/i/status/2125494714484846963",
-      "time": "2026-11-25T07:40:00Z"
+      "source_url": "https://x.com/i/status/2125784673267626458",
+      "time": "2026-11-26T02:52:15Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-peninsula-energy-lance",
+      "title": "Peninsula Energy: cyber incident hits plant and wellfield control systems at the Lance uranium project in Wyoming; operations suspended, shares halted (SecurityWeek)",
+      "lat": 44.6,
+      "lon": -105.05,
+      "level": "red",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125674884290453643",
+      "time": "2026-11-25T19:36:00Z"
     },
     {
       "id": "x-2026-11-24-flood-st-johns-record",
@@ -31,6 +51,96 @@
       "type": "cyber",
       "source_url": "https://x.com/i/status/2124973937117270359",
       "time": "2026-11-25T00:57:00Z"
+    },
+    {
+      "id": "x-2026-11-26-flood-alexandra-johannesburg",
+      "title": "Johannesburg: flash floods in Alexandra township along the Jukskei River sweep away cars and flood homes; overnight storms closed roads (JMPD)",
+      "lat": -26.105,
+      "lon": 28.095,
+      "level": "orange",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2125882211555553442",
+      "time": "2026-11-26T09:19:50Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-easyequities",
+      "title": "EasyEquities (South Africa) pauses client logins and some services after a security incident, its second in three months",
+      "lat": -26.107,
+      "lon": 28.056,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125879280299118638",
+      "time": "2026-11-26T09:08:12Z"
+    },
+    {
+      "id": "x-2026-11-26-heat-bom-wa-north",
+      "title": "BOM: severe heatwave continues across northern Western Australia; storms through the Goldfields and Eucla on Friday",
+      "lat": -21.0,
+      "lon": 119.5,
+      "level": "orange",
+      "type": "heat",
+      "source_url": "https://x.com/i/status/2125878177788567809",
+      "time": "2026-11-26T09:03:49Z"
+    },
+    {
+      "id": "x-2026-11-26-flood-bogor-gold-mine",
+      "title": "West Java: river flood swamps illegal gold-mine shafts in Pongkor, Bogor – 16 dead, 10 missing; search and rescue under way",
+      "lat": -6.65,
+      "lon": 106.55,
+      "level": "orange",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2125863488266670363",
+      "time": "2026-11-26T08:05:26Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-1password",
+      "title": "1Password: customer data and private source code stolen after an employee GitHub account was hijacked; password vaults reported safe (BleepingComputer)",
+      "lat": 43.65,
+      "lon": -79.38,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125704532759814459",
+      "time": "2026-11-25T21:33:48Z"
+    },
+    {
+      "id": "x-2026-11-25-volcano-mayon",
+      "title": "PHIVOLCS: Mayon Volcano remains at Alert Level 3 (high unrest) – latest 24-hour bulletin",
+      "lat": 13.257,
+      "lon": 123.685,
+      "level": "orange",
+      "type": "volcano",
+      "source_url": "https://x.com/i/status/2125698321427861992",
+      "time": "2026-11-25T21:09:08Z"
+    },
+    {
+      "id": "x-2026-11-25-flood-west-coast-king-tides",
+      "title": "US West Coast king tides + 20–30 ft swells: end of the closed Pacifica Municipal Pier collapses; coastal flood warnings from California to Oregon",
+      "lat": 37.79,
+      "lon": -122.39,
+      "level": "orange",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2125668143234437166",
+      "time": "2026-11-25T19:00:00Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-fincen",
+      "title": "US Treasury FinCEN takes systems offline after confirmed unauthorized access; filing deadlines extended (The Record)",
+      "lat": 38.9,
+      "lon": -77.27,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125585703283437679",
+      "time": "2026-11-25T13:41:37Z"
+    },
+    {
+      "id": "x-2026-11-24-cyber-chu-guadeloupe",
+      "title": "CHU de Guadeloupe: France's ANSSI investigating suspected ransomware attack that crippled the university hospital's systems, forcing doctors to suspend services (The Record)",
+      "lat": 16.24,
+      "lon": -61.53,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125585090751463648",
+      "time": "2026-11-25T13:39:11Z"
     },
     {
       "id": "x-2026-11-25-storm-mount-holly-high-wind",
@@ -73,16 +183,6 @@
       "time": "2026-11-25T07:05:00Z"
     },
     {
-      "id": "x-2026-11-25-flood-west-coast-king-tides",
-      "title": "US West Coast: record king tides + 20–30 ft swells; San Francisco water level 8.23 ft breaks 1982 November record; NWS flood advisories for SF, San Mateo, Marin and Sonoma",
-      "lat": 37.79,
-      "lon": -122.39,
-      "level": "orange",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125485532247461930",
-      "time": "2026-11-25T07:03:00Z"
-    },
-    {
       "id": "x-2026-11-25-flood-parana-brazil",
       "title": "Paraná, Brazil: severe storms and flash floods in the west/southwest; house swept away in Verê, at least two dead and one missing",
       "lat": -25.88,
@@ -123,16 +223,6 @@
       "time": "2026-11-24T21:37:00Z"
     },
     {
-      "id": "x-2026-11-25-volcano-mayon",
-      "title": "PHIVOLCS: Mayon Volcano remains at Alert Level 3 (high unrest) – 24-hour bulletin Nov 25",
-      "lat": 13.257,
-      "lon": 123.685,
-      "level": "orange",
-      "type": "volcano",
-      "source_url": "https://x.com/i/status/2125333649507717533",
-      "time": "2026-11-24T21:00:00Z"
-    },
-    {
       "id": "x-2026-11-24-volcano-kilauea-ep57",
       "title": "Kilauea: episode 57 lava fountains reached ~650 ft with a plume ~16,500–20,000 ft before stopping; USGS alert at WATCH, activity confined to closed area of Hawaii Volcanoes NP",
       "lat": 19.407,
@@ -153,36 +243,6 @@
       "time": "2026-11-24T19:00:00Z"
     },
     {
-      "id": "x-2026-11-25-flood-kenya-flash-floods",
-      "title": "Kenya: six dead and hundreds of families displaced by flash floods; homes, schools and farms submerged around Lakes Baringo and Bogoria",
-      "lat": 0.47,
-      "lon": 36.08,
-      "level": "orange",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125166178905587727",
-      "time": "2026-11-24T09:54:00Z"
-    },
-    {
-      "id": "x-2026-11-25-flood-bali-landslides",
-      "title": "Bali: prolonged rain triggers at least 20 floods, landslides and fallen trees; two people killed",
-      "lat": -8.65,
-      "lon": 115.22,
-      "level": "orange",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125143252651389160",
-      "time": "2026-11-24T08:23:00Z"
-    },
-    {
-      "id": "x-2026-11-24-flood-lake-jesup",
-      "title": "Seminole County, FL: swollen Lake Jesup floods most homes on its south side (St. Johns River backwater)",
-      "lat": 28.71,
-      "lon": -81.22,
-      "level": "orange",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125031751583944820",
-      "time": "2026-11-24T01:00:25Z"
-    },
-    {
       "id": "x-2026-11-24-cyber-european-commission",
       "title": "European Commission: ongoing cyberattack (suspected China-linked) confirmed to expose EU Academy users' names and emails",
       "lat": 50.84,
@@ -193,14 +253,114 @@
       "time": "2026-11-23T20:56:03Z"
     },
     {
-      "id": "x-2026-11-24-cyber-chu-guadeloupe",
-      "title": "Major cyberattack on CHU de Guadeloupe: databases encrypted, phones and medical software down, emergency 'plan blanc' activated",
-      "lat": 16.24,
-      "lon": -61.53,
-      "level": "orange",
+      "id": "x-2026-11-26-quake-us6000udm8",
+      "title": "USGS: M5.5 earthquake – 204 km S of Taliwang, Indonesia",
+      "lat": -10.562,
+      "lon": 117.195,
+      "level": "yellow",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udm8",
+      "time": "2026-11-26T09:08:40Z"
+    },
+    {
+      "id": "x-2026-11-26-storm-bom-nsw-western",
+      "title": "BOM: showers and storms increasing across western and southern NSW on Friday; storms possibly severe in the western inland",
+      "lat": -31.5,
+      "lon": 145.8,
+      "level": "yellow",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2125843292449345809",
+      "time": "2026-11-26T06:45:11Z"
+    },
+    {
+      "id": "x-2026-11-26-storm-bom-qld-southwest",
+      "title": "BOM: severe storms possible in south-western Queensland on Friday (27 Nov), storms across most of the state",
+      "lat": -26.4,
+      "lon": 146.25,
+      "level": "yellow",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2125823162721988783",
+      "time": "2026-11-26T05:25:12Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-bithumb",
+      "title": "Bithumb (South Korea) confirms hackers had access for 15 days, not 59 minutes, exposing sensitive personal and financial data (The Hacker News)",
+      "lat": 37.5,
+      "lon": 127.03,
+      "level": "yellow",
       "type": "cyber",
-      "source_url": "https://x.com/i/status/2124817501049802971",
-      "time": "2026-11-23T10:49:04Z"
+      "source_url": "https://x.com/i/status/2125813585314234407",
+      "time": "2026-11-26T04:47:09Z"
+    },
+    {
+      "id": "x-2026-11-25-cold-st-louis-winter-storm",
+      "title": "St. Louis: first heavy snow of the season – 4–9 in across the metro, 8–13 in south of the city, through Thanksgiving (NWS Winter Storm Warning)",
+      "lat": 38.63,
+      "lon": -90.2,
+      "level": "yellow",
+      "type": "cold",
+      "source_url": "https://x.com/i/status/2125780243059290241",
+      "time": "2026-11-26T02:34:39Z"
+    },
+    {
+      "id": "x-2026-11-25-volcano-kanlaon",
+      "title": "PHIVOLCS: Kanlaon Volcano (Alert Level 2) – repeated grayish ash emissions from the summit crater rising ~200 m on Nov 26",
+      "lat": 10.412,
+      "lon": 123.132,
+      "level": "yellow",
+      "type": "volcano",
+      "source_url": "https://x.com/i/status/2125779818923061651",
+      "time": "2026-11-26T02:32:58Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-palo-alto-fragnesia",
+      "title": "Palo Alto Networks warns Fragnesia flaw (CVE-2026-46300) is being exploited to root PAN-OS firewalls (BleepingComputer)",
+      "lat": 37.38,
+      "lon": -121.98,
+      "level": "yellow",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125712490285658330",
+      "time": "2026-11-25T22:05:26Z"
+    },
+    {
+      "id": "x-2026-11-25-fire-mallorca-formentor",
+      "title": "Mallorca: Formentor peninsula wildfire still active after burning more than 280 ha (Majorca Daily Bulletin)",
+      "lat": 39.93,
+      "lon": 3.13,
+      "level": "yellow",
+      "type": "fire",
+      "source_url": "https://x.com/i/status/2125654285673263179",
+      "time": "2026-11-25T18:14:09Z"
+    },
+    {
+      "id": "x-2026-11-25-flood-south-florida-watch",
+      "title": "NWS Miami: 2–4 in of rain (isolated 5–6 in) across South Florida; flood advisories for coastal/metro Miami-Dade and Broward, repeated Special Marine Warnings",
+      "lat": 26.1,
+      "lon": -80.2,
+      "level": "yellow",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2125634510415086044",
+      "time": "2026-11-25T16:55:34Z"
+    },
+    {
+      "id": "x-2026-11-26-cyber-braiins-bgp",
+      "title": "Braiins confirms BGP hijacks rerouted Bitcoin miners' traffic (up to ~1.9 EH/s) to attacker pools",
+      "lat": 50.08,
+      "lon": 14.43,
+      "level": "yellow",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2125624580295331926",
+      "time": "2026-11-25T16:16:06Z"
+    },
+    {
+      "id": "x-2026-11-24-flood-chennai-rain",
+      "title": "Tamil Nadu: easterly waves bring widespread heavy rain (86 mm at Attur, Salem); IMD forecasts more isolated heavy rain",
+      "lat": 13.08,
+      "lon": 80.27,
+      "level": "yellow",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2125546457705091519",
+      "time": "2026-11-25T11:05:40Z"
     },
     {
       "id": "x-2026-11-25-cold-western-ny-lake-effect",
@@ -223,156 +383,6 @@
       "time": "2026-11-25T09:24:00Z"
     },
     {
-      "id": "x-2026-11-25-storm-south-florida-tornado",
-      "title": "NWS Miami: severe thunderstorms and a few tornadoes possible today, especially SE Florida; SPC Slight Risk for the Keys and far southern peninsula",
-      "lat": 25.8,
-      "lon": -80.4,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125514049290977646",
-      "time": "2026-11-25T08:56:00Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000udef",
-      "title": "USGS: M5.3 earthquake – 83 km ESE of Hengchun, Taiwan",
-      "lat": 21.816,
-      "lon": 121.524,
-      "level": "yellow",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udef",
-      "time": "2026-11-25T08:47:16Z"
-    },
-    {
-      "id": "x-2026-11-24-flood-chennai-rain",
-      "title": "Tamil Nadu: widespread heavy rain (Attur 86 mm, Ponneri 70 mm); IMD warns of isolated heavy rain, thunderstorms and gusts to 60 km/h",
-      "lat": 13.08,
-      "lon": 80.27,
-      "level": "yellow",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125169948482027793",
-      "time": "2026-11-25T08:44:00Z"
-    },
-    {
-      "id": "x-2026-11-25-flood-south-florida-watch",
-      "title": "NWS Miami: Flood Watch for coastal and metro Miami-Dade, Broward and Palm Beach; 2–3 in of rain, isolated up to 10 in, on saturated soils with king tides",
-      "lat": 26.1,
-      "lon": -80.2,
-      "level": "yellow",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125506142465847430",
-      "time": "2026-11-25T08:25:00Z"
-    },
-    {
-      "id": "x-2026-11-25-storm-bom-nt-southwest",
-      "title": "BOM: Severe Thunderstorm Warning for damaging winds, large hail and heavy rain – southwest of the Northern Territory",
-      "lat": -24.5,
-      "lon": 131.5,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125503109237543175",
-      "time": "2026-11-25T08:13:00Z"
-    },
-    {
-      "id": "x-2026-11-25-storm-bom-qld-northwest",
-      "title": "BOM: Severe Thunderstorm Warning for damaging winds and heavy rain – northwest Queensland",
-      "lat": -21.0,
-      "lon": 140.5,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125489261755404638",
-      "time": "2026-11-25T07:18:00Z"
-    },
-    {
-      "id": "x-2026-11-25-storm-bom-qld-charleville",
-      "title": "BOM: severe storms with heavy rainfall and damaging winds southeast of Charleville, Queensland",
-      "lat": -26.8,
-      "lon": 146.8,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125478950084231340",
-      "time": "2026-11-25T06:37:00Z"
-    },
-    {
-      "id": "x-2026-11-24-cold-texas-freeze",
-      "title": "Texas: first widespread freeze of the season (26 °F in Dalhart), freeze warnings across North/West Texas, Panhandle and Hill Country; first snow flurries",
-      "lat": 31.1,
-      "lon": -99.9,
-      "level": "yellow",
-      "type": "cold",
-      "source_url": "https://x.com/i/status/2125411230818988077",
-      "time": "2026-11-25T06:21:00Z"
-    },
-    {
-      "id": "x-2026-11-25-storm-bom-wa-interior",
-      "title": "BOM: Severe Thunderstorm Warning for intense rain, damaging wind and large hail – WA interior",
-      "lat": -27.0,
-      "lon": 122.0,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125452231474344402",
-      "time": "2026-11-25T04:51:00Z"
-    },
-    {
-      "id": "x-2026-11-25-cold-st-louis-winter-storm",
-      "title": "NWS St. Louis: Winter Storm Warning noon Wed – 6 p.m. Thu, 4–9 in of heavy wet snow for the metro and western Illinois",
-      "lat": 38.63,
-      "lon": -90.2,
-      "level": "yellow",
-      "type": "cold",
-      "source_url": "https://x.com/i/status/2125442327569187317",
-      "time": "2026-11-25T04:11:00Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000udd1",
-      "title": "USGS: M5.9 earthquake – Balleny Islands region",
-      "lat": -63.092,
-      "lon": 170.937,
-      "level": "yellow",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udd1",
-      "time": "2026-11-25T01:38:45Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-antique-phivolcs",
-      "title": "PHIVOLCS: M5.1 earthquake 14 km SE of Valderrama, Antique (Panay), depth 10 km; Intensity V in Valderrama, felt across Western Visayas incl. Iloilo",
-      "lat": 10.89,
-      "lon": 122.2,
-      "level": "yellow",
-      "type": "quake",
-      "source_url": "https://x.com/i/status/2125377403400888554",
-      "time": "2026-11-24T23:29:00Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-mallorca-formentor",
-      "title": "Mallorca: wildfire burns ~268 ha of pine forest on the Formentor peninsula over two days",
-      "lat": 39.93,
-      "lon": 3.13,
-      "level": "yellow",
-      "type": "fire",
-      "source_url": "https://x.com/i/status/2125366612060422354",
-      "time": "2026-11-24T23:11:00Z"
-    },
-    {
-      "id": "x-2026-11-25-volcano-kanlaon",
-      "title": "PHIVOLCS: Kanlaon Volcano at Alert Level 2 (increasing unrest) – 24-hour bulletin Nov 25",
-      "lat": 10.412,
-      "lon": 123.132,
-      "level": "yellow",
-      "type": "volcano",
-      "source_url": "https://x.com/i/status/2125333639416435039",
-      "time": "2026-11-24T21:00:00Z"
-    },
-    {
-      "id": "x-2026-11-25-flood-harare",
-      "title": "Harare: torrential rain floods CBD streets (Samora Machel Ave), water enters buildings and strands motorists",
-      "lat": -17.83,
-      "lon": 31.05,
-      "level": "yellow",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125244538994184581",
-      "time": "2026-11-24T20:28:00Z"
-    },
-    {
       "id": "x-2026-11-25-cyber-gatwick-airport",
       "title": "Gatwick Airport: data breach at third-party drop-off payment system exposes customer details and some partial card data; system disabled (BBC)",
       "lat": 51.153,
@@ -381,36 +391,6 @@
       "type": "cyber",
       "source_url": "https://x.com/i/status/2125270685844914409",
       "time": "2026-11-24T16:49:00Z"
-    },
-    {
-      "id": "x-2026-11-24-storm-johannesburg-level4",
-      "title": "SAWS Yellow Level 4 warning for severe thunderstorms over Gauteng (Johannesburg): heavy downpours, hail, damaging winds, flash flooding; City Power outages",
-      "lat": -26.2,
-      "lon": 28.05,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125093135898333199",
-      "time": "2026-11-24T16:11:00Z"
-    },
-    {
-      "id": "x-2026-11-25-flood-san-diego-coastal",
-      "title": "NWS San Diego: Coastal Flood Warning – significant coastal flooding plus 6–8 ft breaking waves from San Diego to Oceanside",
-      "lat": 32.72,
-      "lon": -117.17,
-      "level": "yellow",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2125212942626943090",
-      "time": "2026-11-24T13:00:00Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000ud6h",
-      "title": "USGS: M6.4 earthquake – Mauritius - Reunion region (10 km deep, PAGER green, no tsunami threat)",
-      "lat": -17.705,
-      "lon": 65.7,
-      "level": "yellow",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud6h",
-      "time": "2026-11-24T11:06:14Z"
     },
     {
       "id": "x-2026-11-24-cyber-chainflip",
@@ -433,16 +413,6 @@
       "time": "2026-11-24T04:13:21Z"
     },
     {
-      "id": "x-2026-11-24-cold-poland-ukraine-arctic",
-      "title": "Arctic air brings sub-freezing temps and first snow to Poland and Ukraine",
-      "lat": 50.06,
-      "lon": 19.94,
-      "level": "yellow",
-      "type": "cold",
-      "source_url": "https://x.com/i/status/2124976473614303456",
-      "time": "2026-11-24T03:27:34Z"
-    },
-    {
       "id": "x-2026-11-24-cyber-austria-mfa",
       "title": "Austrian Foreign Ministry hit via an external provider's website; diplomats' contact details exposed",
       "lat": 48.21,
@@ -451,26 +421,6 @@
       "type": "cyber",
       "source_url": "https://x.com/i/status/2125057860275143001",
       "time": "2026-11-24T02:44:10Z"
-    },
-    {
-      "id": "x-2026-11-24-cyber-persistent-systems",
-      "title": "Persistent Systems discloses breach at a US law firm handling its employee immigration records",
-      "lat": 18.52,
-      "lon": 73.86,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2124980048151171190",
-      "time": "2026-11-24T02:18:59Z"
-    },
-    {
-      "id": "x-2026-11-24-cyber-entra-connect-health",
-      "title": "Microsoft: Entra Connect Health flaw let attackers read customer tenant metadata and admin emails worldwide",
-      "lat": 47.64,
-      "lon": -122.13,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2124867945331376317",
-      "time": "2026-11-23T19:31:22Z"
     },
     {
       "id": "x-2026-11-24-cyber-laliga",
@@ -483,224 +433,504 @@
       "time": "2026-11-23T18:38:57Z"
     },
     {
-      "id": "x-2026-11-24-cyber-sri-lanka-dmt",
-      "title": "Sri Lanka: cyberattack on the Department of Motor Traffic; SLCERT and SLAF probes begin, outdated gov websites reviewed",
-      "lat": 6.93,
-      "lon": 79.86,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2124910263224893947",
-      "time": "2026-11-23T16:57:40Z"
-    },
-    {
-      "id": "x-2026-11-24-cyber-equinor-azure",
-      "title": "Microsoft Azure flaw exploited to steal secrets/API credentials at Norwegian energy firms Equinor and Skagerak Energi",
-      "lat": 58.97,
-      "lon": 5.73,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2124895935268376877",
-      "time": "2026-11-23T16:00:44Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034020",
-      "title": "GDACS: active forest fire in Central African Republic, Chad",
-      "lat": 10.085,
-      "lon": 21.261,
+      "id": "x-2026-11-26-fire-kunar-nari",
+      "title": "Afghanistan: forest fire in Kunar province (Nari district) burned ~100 ha before officials and residents put it out",
+      "lat": 35.2,
+      "lon": 71.5,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034020",
-      "time": "2026-11-25T08:18:22Z"
+      "source_url": "https://x.com/i/status/2125890530366398924",
+      "time": "2026-11-26T09:52:54Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034018",
+      "id": "x-2026-11-26-quake-us6000udmc",
+      "title": "USGS: M5.2 earthquake – 265 km WNW of Houma, Tonga",
+      "lat": -20.536,
+      "lon": -177.763,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udmc",
+      "time": "2026-11-26T09:22:45Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034018",
       "title": "GDACS: active forest fire in Nigeria, Cameroon",
       "lat": 11.781,
       "lon": 14.721,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034018",
-      "time": "2026-11-25T08:15:02Z"
+      "time": "2026-11-26T08:16:57Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034016",
+      "id": "x-2026-11-26-fire-gdacs-1034077",
+      "title": "GDACS: active forest fire in India",
+      "lat": 25.943,
+      "lon": 78.128,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034077",
+      "time": "2026-11-26T08:14:31Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034070",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -2.88,
+      "lon": -50.733,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034070",
+      "time": "2026-11-26T08:13:42Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034016",
       "title": "GDACS: active forest fire in Benin, Burkina Faso",
       "lat": 11.207,
       "lon": 1.905,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034016",
-      "time": "2026-11-25T08:09:08Z"
+      "time": "2026-11-26T08:10:52Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034054",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -18.332,
-      "lon": 123.436,
+      "id": "x-2026-11-26-fire-gdacs-1034090",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -3.089,
+      "lon": -54.351,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034054",
-      "time": "2026-11-25T08:08:25Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034090",
+      "time": "2026-11-26T08:08:08Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034043",
+      "id": "x-2026-11-26-fire-gdacs-1034085",
+      "title": "GDACS: active forest fire in Bolivia, Brazil",
+      "lat": -12.523,
+      "lon": -63.864,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034085",
+      "time": "2026-11-26T08:07:04Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034043",
       "title": "GDACS: active forest fire in South Sudan",
       "lat": 7.361,
       "lon": 31.406,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034043",
-      "time": "2026-11-25T08:06:05Z"
+      "time": "2026-11-26T08:06:38Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034008",
+      "id": "x-2026-11-26-fire-gdacs-1034074",
+      "title": "GDACS: active forest fire in Madagascar",
+      "lat": -15.543,
+      "lon": 48.275,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034074",
+      "time": "2026-11-26T08:06:24Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034075",
+      "title": "GDACS: active forest fire in Madagascar",
+      "lat": -18.798,
+      "lon": 44.454,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034075",
+      "time": "2026-11-26T08:06:01Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034008",
       "title": "GDACS: active forest fire in South Sudan",
       "lat": 7.929,
       "lon": 29.713,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034008",
-      "time": "2026-11-25T08:04:48Z"
+      "time": "2026-11-26T08:04:32Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034003",
+      "id": "x-2026-11-26-fire-gdacs-1034003",
       "title": "GDACS: active forest fire in Australia",
       "lat": -15.196,
       "lon": 133.37,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034003",
-      "time": "2026-11-25T08:04:00Z"
+      "time": "2026-11-26T08:04:15Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034057",
+      "id": "x-2026-11-26-fire-gdacs-1034083",
+      "title": "GDACS: active forest fire in Australia",
+      "lat": -16.842,
+      "lon": 125.975,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034083",
+      "time": "2026-11-26T08:04:09Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034057",
       "title": "GDACS: active forest fire in Nigeria",
       "lat": 12.266,
       "lon": 4.956,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034057",
-      "time": "2026-11-25T08:03:50Z"
+      "time": "2026-11-26T08:03:59Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034013",
+      "id": "x-2026-11-26-fire-gdacs-1034089",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -1.669,
+      "lon": -55.061,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034089",
+      "time": "2026-11-26T08:03:55Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034013",
       "title": "GDACS: active forest fire in Ghana, Burkina Faso",
       "lat": 11.068,
       "lon": -1.353,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034013",
-      "time": "2026-11-25T08:03:41Z"
+      "time": "2026-11-26T08:03:50Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034041",
+      "id": "x-2026-11-26-fire-gdacs-1034066",
+      "title": "GDACS: active forest fire in Australia",
+      "lat": -14.322,
+      "lon": 134.932,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034066",
+      "time": "2026-11-26T08:03:46Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034041",
       "title": "GDACS: active forest fire in Central African Republic",
       "lat": 9.725,
       "lon": 22.118,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034041",
-      "time": "2026-11-25T08:03:31Z"
+      "time": "2026-11-26T08:03:35Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034033",
+      "id": "x-2026-11-26-fire-gdacs-1034065",
+      "title": "GDACS: active forest fire in Australia",
+      "lat": -14.022,
+      "lon": 135.269,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034065",
+      "time": "2026-11-26T08:03:25Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034033",
       "title": "GDACS: active forest fire in South Sudan",
       "lat": 7.903,
       "lon": 26.52,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034033",
-      "time": "2026-11-25T08:03:17Z"
+      "time": "2026-11-26T08:03:09Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034056",
-      "title": "GDACS: active forest fire in Mozambique",
-      "lat": -17.829,
-      "lon": 36.6,
+      "id": "x-2026-11-26-fire-gdacs-1034088",
+      "title": "GDACS: active forest fire in South Africa",
+      "lat": -34.196,
+      "lon": 19.539,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034056",
-      "time": "2026-11-25T08:03:14Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034088",
+      "time": "2026-11-26T08:02:53Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034062",
+      "id": "x-2026-11-26-fire-gdacs-1034081",
       "title": "GDACS: active forest fire in Australia",
-      "lat": -22.066,
-      "lon": 135.981,
+      "lat": -14.404,
+      "lon": 126.149,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034062",
-      "time": "2026-11-25T08:02:43Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034081",
+      "time": "2026-11-26T08:02:36Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034061",
+      "id": "x-2026-11-26-fire-gdacs-1034082",
+      "title": "GDACS: active forest fire in Bolivia, Brazil",
+      "lat": -13.76,
+      "lon": -61.625,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034082",
+      "time": "2026-11-26T08:02:22Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034079",
       "title": "GDACS: active forest fire in Australia",
-      "lat": -17.761,
-      "lon": 144.521,
+      "lat": -14.531,
+      "lon": 126.138,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034061",
-      "time": "2026-11-25T08:02:11Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034079",
+      "time": "2026-11-26T08:01:57Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034028",
+      "id": "x-2026-11-26-fire-gdacs-1034028",
       "title": "GDACS: active forest fire in Australia",
       "lat": -19.025,
       "lon": 134.907,
       "level": "green",
       "type": "fire",
       "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034028",
-      "time": "2026-11-25T08:01:56Z"
+      "time": "2026-11-26T08:01:51Z"
     },
     {
-      "id": "x-2026-11-25-fire-gdacs-1034058",
+      "id": "x-2026-11-26-fire-gdacs-1034080",
       "title": "GDACS: active forest fire in Australia",
-      "lat": -17.787,
-      "lon": 127.999,
+      "lat": -15.185,
+      "lon": 127.542,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034058",
-      "time": "2026-11-25T08:00:25Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034080",
+      "time": "2026-11-26T08:01:19Z"
     },
     {
-      "id": "x-2026-11-25-flood-gdacs-1104299",
-      "title": "GDACS: green flood alert in Uganda",
-      "lat": 0.131,
-      "lon": 30.005,
+      "id": "x-2026-11-26-fire-gdacs-1034063",
+      "title": "GDACS: active forest fire in Australia",
+      "lat": -17.584,
+      "lon": 127.582,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034063",
+      "time": "2026-11-26T08:00:51Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-ci41580392",
+      "title": "USGS: M3.6 earthquake – 27 km NW of Ocotillo, CA; felt widely in Southern California (200+ reports)",
+      "lat": 32.879,
+      "lon": -116.232,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580392",
+      "time": "2026-11-26T07:20:00Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-us6000udki",
+      "title": "USGS: M4.6 earthquake – 97 km SW of Puerto Madero, Mexico",
+      "lat": 14.164,
+      "lon": -93.126,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udki",
+      "time": "2026-11-26T03:30:28Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-us6000udjz",
+      "title": "USGS: M5.0 earthquake – 184 km N of Hicks Bay, New Zealand",
+      "lat": -35.934,
+      "lon": 178.26,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udjz",
+      "time": "2026-11-26T02:09:17Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-us6000udjx",
+      "title": "USGS: M5.2 earthquake – 183 km N of Hicks Bay, New Zealand",
+      "lat": -35.967,
+      "lon": 178.643,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udjx",
+      "time": "2026-11-26T01:48:44Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034087",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -3.144,
+      "lon": -54.894,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034087",
+      "time": "2026-11-26T00:22:46Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034086",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -2.393,
+      "lon": -53.833,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034086",
+      "time": "2026-11-26T00:22:27Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034076",
+      "title": "GDACS: active forest fire in South Sudan",
+      "lat": 8.126,
+      "lon": 26.501,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034076",
+      "time": "2026-11-26T00:10:38Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034084",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": 1.683,
+      "lon": -50.592,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034084",
+      "time": "2026-11-26T00:07:46Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-us6000udib",
+      "title": "USGS: M4.8 earthquake – 190 km N of Hicks Bay, New Zealand",
+      "lat": -35.899,
+      "lon": 178.551,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udib",
+      "time": "2026-11-25T21:32:33Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034020",
+      "title": "GDACS: active forest fire in Central African Republic, Chad",
+      "lat": 10.085,
+      "lon": 21.261,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034020",
+      "time": "2026-11-25T20:23:39Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034072",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -3.235,
+      "lon": -48.629,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034072",
+      "time": "2026-11-25T20:21:34Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034071",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -2.844,
+      "lon": -53.049,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034071",
+      "time": "2026-11-25T20:19:20Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034068",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -3.524,
+      "lon": -54.336,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034068",
+      "time": "2026-11-25T20:10:47Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034078",
+      "title": "GDACS: active forest fire in Benin, Burkina Faso",
+      "lat": 11.315,
+      "lon": 1.79,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034078",
+      "time": "2026-11-25T20:00:22Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-us6000udht",
+      "title": "USGS: M4.7 earthquake – 13 km NW of Port-Vila, Vanuatu",
+      "lat": -17.651,
+      "lon": 168.224,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udht",
+      "time": "2026-11-25T18:59:29Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034067",
+      "title": "GDACS: active forest fire in Australia",
+      "lat": -16.415,
+      "lon": 145.12,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034067",
+      "time": "2026-11-25T16:04:21Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034073",
+      "title": "GDACS: active forest fire in Mozambique",
+      "lat": -17.835,
+      "lon": 36.638,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034073",
+      "time": "2026-11-25T16:02:42Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034064",
+      "title": "GDACS: active forest fire in Australia",
+      "lat": -17.875,
+      "lon": 144.934,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034064",
+      "time": "2026-11-25T16:01:51Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034069",
+      "title": "GDACS: active forest fire in Brazil",
+      "lat": -1.152,
+      "lon": -54.039,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034069",
+      "time": "2026-11-25T12:12:01Z"
+    },
+    {
+      "id": "x-2026-11-26-quake-us6000udf2",
+      "title": "USGS: M5.0 earthquake – 67 km NNE of Luwuk, Indonesia",
+      "lat": -0.385,
+      "lon": 123.002,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udf2",
+      "time": "2026-11-25T12:08:12Z"
+    },
+    {
+      "id": "x-2026-11-26-fire-gdacs-1034056",
+      "title": "GDACS: active forest fire in Mozambique",
+      "lat": -17.829,
+      "lon": 36.6,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034056",
+      "time": "2026-11-25T12:02:43Z"
+    },
+    {
+      "id": "x-2026-11-26-flood-gdacs-1104300",
+      "title": "GDACS: green flood alert in Ukraine",
+      "lat": 48.295,
+      "lon": 23.447,
       "level": "green",
       "type": "flood",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104299",
-      "time": "2026-11-25T07:17:30Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000ude3",
-      "title": "USGS: M5.2 earthquake – 175 km N of Hicks Bay, New Zealand",
-      "lat": -36.019,
-      "lon": 178.369,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ude3",
-      "time": "2026-11-25T06:34:08Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000uddj",
-      "title": "USGS: M4.7 earthquake – 178 km ESE of Kimbe, Papua New Guinea",
-      "lat": -6.354,
-      "lon": 151.538,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uddj",
-      "time": "2026-11-25T04:30:32Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034059",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -17.111,
-      "lon": 144.129,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034059",
-      "time": "2026-11-25T04:00:38Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104300",
+      "time": "2026-11-25T11:14:27Z"
     },
     {
       "id": "x-2026-11-25-volcano-taal",
@@ -711,206 +941,6 @@
       "type": "volcano",
       "source_url": "https://x.com/i/status/2125404989027959004",
       "time": "2026-11-25T01:43:00Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034060",
-      "title": "GDACS: active forest fire in Brazil",
-      "lat": -0.939,
-      "lon": -51.727,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034060",
-      "time": "2026-11-25T00:13:41Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000udcc",
-      "title": "USGS: M4.5 earthquake – 64 km W of San Juan, Peru",
-      "lat": -15.384,
-      "lon": -75.766,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udcc",
-      "time": "2026-11-24T22:36:30Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000udbn",
-      "title": "USGS: M5.0 earthquake – 209 km SE of Kokopo, Papua New Guinea",
-      "lat": -5.6,
-      "lon": 153.684,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udbn",
-      "time": "2026-11-24T21:11:41Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000udb8",
-      "title": "USGS: M4.6 earthquake – 49 km SW of Ovalle, Chile",
-      "lat": -30.945,
-      "lon": -71.521,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udb8",
-      "time": "2026-11-24T20:27:57Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034053",
-      "title": "GDACS: active forest fire in Bolivia, Brazil",
-      "lat": -12.287,
-      "lon": -65.024,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034053",
-      "time": "2026-11-24T20:10:25Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034055",
-      "title": "GDACS: active forest fire in Sudan, South Sudan",
-      "lat": 10.163,
-      "lon": 31.65,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034055",
-      "time": "2026-11-24T16:32:34Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034052",
-      "title": "GDACS: active forest fire in Nigeria, Cameroon",
-      "lat": 11.807,
-      "lon": 14.411,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034052",
-      "time": "2026-11-24T16:08:26Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000ud7z",
-      "title": "USGS: M4.7 earthquake – 18 km ESE of Güvercinlik, Turkey",
-      "lat": 37.092,
-      "lon": 27.779,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud7z",
-      "time": "2026-11-24T15:39:43Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000ud7h",
-      "title": "USGS: M4.8 earthquake – 71 km W of Vallenar, Chile",
-      "lat": -28.612,
-      "lon": -71.489,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud7h",
-      "time": "2026-11-24T13:22:38Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034044",
-      "title": "GDACS: active forest fire in Madagascar",
-      "lat": -15.624,
-      "lon": 48.447,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034044",
-      "time": "2026-11-24T12:06:50Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034051",
-      "title": "GDACS: active forest fire in Madagascar",
-      "lat": -15.642,
-      "lon": 48.291,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034051",
-      "time": "2026-11-24T12:05:09Z"
-    },
-    {
-      "id": "x-2026-11-25-flood-gdacs-1104298",
-      "title": "GDACS: green flood alert in Portugal",
-      "lat": 39.604,
-      "lon": -8.415,
-      "level": "green",
-      "type": "flood",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104298",
-      "time": "2026-11-24T12:04:01Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034040",
-      "title": "GDACS: active forest fire in South Sudan, Central African Republic",
-      "lat": 8.111,
-      "lon": 25.208,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034040",
-      "time": "2026-11-24T12:02:30Z"
-    },
-    {
-      "id": "x-2026-11-25-fire-gdacs-1034047",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -17.741,
-      "lon": 144.729,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034047",
-      "time": "2026-11-24T12:01:36Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000ud73",
-      "title": "USGS: M5.0 earthquake – 24 km WNW of Piti Village, Guam",
-      "lat": 13.564,
-      "lon": 144.496,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud73",
-      "time": "2026-11-24T11:55:13Z"
-    },
-    {
-      "id": "x-2026-11-25-quake-us6000ud6z",
-      "title": "USGS: M5.2 earthquake – 93 km WSW of Puerto Madero, Mexico",
-      "lat": 14.442,
-      "lon": -93.242,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud6z",
-      "time": "2026-11-24T11:51:44Z"
-    },
-    {
-      "id": "x-2026-11-24-cyber-kenya-ecitizen",
-      "title": "Unverified forum claim of a breach of Kenya's eCitizen platform (KYC docs, gov databases)",
-      "lat": -1.29,
-      "lon": 36.82,
-      "level": "green",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2125070263490666586",
-      "time": "2026-11-24T09:53:15Z"
-    },
-    {
-      "id": "x-2026-11-24-storm-swio-td03",
-      "title": "SW Indian Ocean: former Tropical Depression 03 has strengthened into a tropical storm; short track expected (GDACS/Meteo)",
-      "lat": -10.08,
-      "lon": 77.27,
-      "level": "green",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2125148654654603343",
-      "time": "2026-11-24T08:44:00Z"
-    },
-    {
-      "id": "x-2026-11-24-cyber-stadtwerke-achim",
-      "title": "The Gentlemen ransomware group claims attack on German municipal utility Stadtwerke Achim",
-      "lat": 53.01,
-      "lon": 9.03,
-      "level": "green",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2124993549712134599",
-      "time": "2026-11-23T22:28:37Z"
-    },
-    {
-      "id": "x-2026-11-24-cyber-india-ddos",
-      "title": "Cyber Squad 313 claims DDoS on India's Ministry of Culture and ITBP websites",
-      "lat": 28.61,
-      "lon": 77.21,
-      "level": "green",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2124982172343787754",
-      "time": "2026-11-23T21:43:24Z"
     }
   ]
 }
