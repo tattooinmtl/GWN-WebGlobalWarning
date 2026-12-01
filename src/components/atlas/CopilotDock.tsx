@@ -34,6 +34,24 @@ export function CopilotDock({ context, headlines, spaceWeather, countries, metri
   const scroller = useRef<HTMLDivElement>(null);
   const contextRef = useRef(context);
   contextRef.current = context;
+  const [examplePlace, setExamplePlace] = useState("Montreal, QC");
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/visitor-place")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { label?: unknown } | null) => {
+        if (cancelled || typeof body?.label !== "string") return;
+        const label = body.label.trim();
+        if (label) setExamplePlace(label);
+      })
+      .catch(() => {
+        /* Keep the Montreal fallback when the lookup fails. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
@@ -186,7 +204,7 @@ export function CopilotDock({ context, headlines, spaceWeather, countries, metri
                 <p>Ask for a place, a chart, or a page. The result opens on the map, not in this panel.</p>
                 <div className="mt-3 flex flex-col gap-2">
                   {[
-                    "Show me a map of Montreal, QC with live radar",
+                    `Show me a map of ${examplePlace} with live radar`,
                     "Show a radar view of the clouds",
                     "Chart the live country scores",
                   ].map((prompt) => (
