@@ -1,46 +1,146 @@
 {
-  "updated": "2026-12-04T09:58:17Z",
+  "updated": "2026-12-05T10:04:34Z",
   "source": "daily X scan",
   "markers": [
     {
-      "id": "x-2026-12-04-fire-bertram-spectacles",
-      "title": "DFES WA: Bushfire Emergency Warning – LEAVE NOW – Bertram and The Spectacles (south of Perth)",
-      "lat": -32.245,
-      "lon": 115.845,
+      "id": "x-2026-12-05-fire-south-bodallin",
+      "title": "DFES WA: Bushfire Emergency Warning – TOO LATE TO LEAVE – South Bodallin, Carrabin, Mount Hampton and South Burracoppin (Wheatbelt)",
+      "lat": -31.45,
+      "lon": 118.85,
       "level": "red",
       "type": "fire",
-      "source_url": "https://x.com/i/status/2128781016236167212",
-      "time": "2026-12-04T09:18:00Z"
+      "source_url": "https://x.com/i/status/2129150461005738034",
+      "time": "2026-12-05T09:46:00Z"
     },
     {
-      "id": "x-2026-12-04-heat-sydney-heat-outages",
-      "title": "Sydney heatwave: 42 °C at the airport, thousands across Sydney left without power",
-      "lat": -33.94,
-      "lon": 151.17,
-      "level": "red",
-      "type": "heat",
-      "source_url": "https://x.com/i/status/2128751775813447914",
-      "time": "2026-12-04T07:22:00Z"
+      "id": "x-2026-12-05-cyber-us-gov-ai-china",
+      "title": "China-linked hackers reportedly used AI framework to breach US government networks incl. FBI NCIC, a CIA OSINT system and USDA",
+      "lat": 38.9,
+      "lon": -77.04,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2129017106289090625",
+      "time": "2026-12-05T10:00:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cyber-pipedream",
+      "title": "Pipedream confirms compromised API keys and takes service offline; Perplexity disables Pipedream-powered connectors",
+      "lat": 37.77,
+      "lon": -122.42,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2129137779619594464",
+      "time": "2026-12-05T08:56:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cyber-texas-tceq",
+      "title": "Texas Commission on Environmental Quality (TCEQ) cyber incident knocks systems offline; working with Texas Cyber Command",
+      "lat": 30.36,
+      "lon": -97.69,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2129128205881647235",
+      "time": "2026-12-05T08:18:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cyber-intersolve",
+      "title": "Dutch gift-card/loyalty provider Intersolve takes platform offline after cyber incident; attackers obtained datasets",
+      "lat": 52.37,
+      "lon": 4.9,
+      "level": "orange",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2129126532283265171",
+      "time": "2026-12-05T08:11:00Z"
+    },
+    {
+      "id": "x-2026-12-02-flood-gaza-tents",
+      "title": "Gaza: storms flood camps housing 1.4M+ displaced; deaths include a drowned 5-year-old, a newborn from hypothermia and a woman from CO poisoning",
+      "lat": 31.36,
+      "lon": 34.27,
+      "level": "orange",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2128468085015244945",
+      "time": "2026-12-05T07:31:00Z"
+    },
+    {
+      "id": "x-2026-12-05-storm-spc-day2-tn-valley",
+      "title": "SPC Day 2: Enhanced Risk (3/5) Sunday from the Tennessee Valley into the Southeast (Kentucky, Tennessee, Alabama, Georgia)",
+      "lat": 35,
+      "lon": -87.2,
+      "level": "orange",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2129107925696213130",
+      "time": "2026-12-05T06:57:00Z"
+    },
+    {
+      "id": "x-2026-12-05-storm-gold-coast-scenic-rim",
+      "title": "BOM: Severe Thunderstorm Warning for damaging winds, heavy rain and large hail – Gold Coast and Scenic Rim, SE Queensland",
+      "lat": -28,
+      "lon": 153.15,
+      "level": "orange",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2129090908880589226",
+      "time": "2026-12-05T05:50:00Z"
+    },
+    {
+      "id": "x-2026-12-05-storm-spc-day1-dfw",
+      "title": "SPC Day 1: Enhanced Risk (3/5) today for SE Oklahoma, North Texas (Dallas–Fort Worth) and SW Arkansas – supercells, EF2+ tornadoes possible",
+      "lat": 33.2,
+      "lon": -96,
+      "level": "orange",
+      "type": "tornado",
+      "source_url": "https://x.com/i/status/2129083032095097097",
+      "time": "2026-12-05T05:18:00Z"
     },
     {
       "id": "x-2026-12-01-flood-la-high-risk",
-      "title": "Southern California storm: record rainfall, flash floods, mudslides, Camarillo levee breach, one dead; state of emergency in LA and Ventura counties",
+      "title": "Southern California storms: state of emergency for LA and Ventura counties; 2nd death (Lake Sherwood debris flow), $756M crop losses, Ventura/Malibu beaches closed by sewage spills",
       "lat": 34.05,
       "lon": -118.24,
-      "level": "red",
+      "level": "orange",
       "type": "flood",
-      "source_url": "https://x.com/i/status/2128748535956804081",
-      "time": "2026-12-04T07:09:00Z"
+      "source_url": "https://x.com/i/status/2129033455946100780",
+      "time": "2026-12-05T05:10:00Z"
     },
     {
-      "id": "x-2026-12-01-heat-sydney-nsw",
-      "title": "BOM: Extreme heatwave warning for Sydney Metropolitan, Illawarra and South Coast (38–40 °C), total fire ban Friday",
-      "lat": -33.87,
-      "lon": 151.21,
-      "level": "red",
-      "type": "heat",
-      "source_url": "https://x.com/i/status/2128216565426295061",
-      "time": "2026-12-02T19:55:44.000Z"
+      "id": "x-2026-12-05-flood-phoenix",
+      "title": "NWS Flash Flood Warnings in Phoenix metro / northern Pinal County; FAA ground stop at Sky Harbor",
+      "lat": 33.43,
+      "lon": -112.01,
+      "level": "orange",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2129013995629842823",
+      "time": "2026-12-04T23:13:00Z"
+    },
+    {
+      "id": "x-2026-12-05-volcano-shiveluch",
+      "title": "Shiveluch (Kamchatka) explosive eruption: ash plume ~10 km a.s.l.; KVERT aviation colour code RED",
+      "lat": 56.653,
+      "lon": 161.36,
+      "level": "orange",
+      "type": "volcano",
+      "source_url": "https://x.com/i/status/2128828712472973332",
+      "time": "2026-12-04T22:21:00Z"
+    },
+    {
+      "id": "x-2026-12-04-fire-bertram-spectacles",
+      "title": "DFES WA: The Spectacles bushfire (south of Perth) downgraded to Watch and Act – monitor conditions",
+      "lat": -32.245,
+      "lon": 115.845,
+      "level": "orange",
+      "type": "fire",
+      "source_url": "https://x.com/i/status/2128942968019271891",
+      "time": "2026-12-04T20:02:00Z"
+    },
+    {
+      "id": "x-2026-12-05-tornado-silverhill-al",
+      "title": "Tornado near Silverhill, Baldwin County, Alabama: power poles down, ~4,000 customers without power, no injuries",
+      "lat": 30.545,
+      "lon": -87.75,
+      "level": "orange",
+      "type": "tornado",
+      "source_url": "https://x.com/i/status/2128839155585008100",
+      "time": "2026-12-04T11:45:00Z"
     },
     {
       "id": "x-2026-12-04-cyber-uk-dwp-restored",
@@ -53,6 +153,16 @@
       "time": "2026-12-04T07:36:00Z"
     },
     {
+      "id": "x-2026-12-04-heat-sydney-heat-outages",
+      "title": "Sydney heatwave: 40–41 °C peaks, up to 20,000 customers without power; cool change due this weekend",
+      "lat": -33.94,
+      "lon": 151.17,
+      "level": "orange",
+      "type": "heat",
+      "source_url": "https://x.com/i/status/2128656428269449416",
+      "time": "2026-12-04T07:22:00Z"
+    },
+    {
       "id": "x-2026-12-04-tornado-madison-yazoo-ms",
       "title": "Radar-confirmed tornado on the ground near the Madison/Yazoo county line, Mississippi (NWS Tornado Warning)",
       "lat": 32.68,
@@ -61,16 +171,6 @@
       "type": "tornado",
       "source_url": "https://x.com/i/status/2128745627286733119",
       "time": "2026-12-04T06:58:00Z"
-    },
-    {
-      "id": "x-2026-12-04-storm-spc-enhanced-arklatex",
-      "title": "SPC Day 2: Enhanced Risk (3/5) of severe storms over SE Oklahoma, NE Texas, western Arkansas and NW Louisiana",
-      "lat": 34.2,
-      "lon": -94.6,
-      "level": "orange",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2128744963697455293",
-      "time": "2026-12-04T06:55:00Z"
     },
     {
       "id": "x-2026-12-04-flood-stone-county-ms",
@@ -113,46 +213,6 @@
       "time": "2026-12-04T01:30:00Z"
     },
     {
-      "id": "x-2026-12-04-tornado-la-tx-warnings",
-      "title": "NWS Tornado Warnings across NW Louisiana (Natchitoches, De Soto, Sabine, Winn) and east/SE Texas (Angelina, Nacogdoches, Harris)",
-      "lat": 31.76,
-      "lon": -93.09,
-      "level": "orange",
-      "type": "tornado",
-      "source_url": "https://x.com/i/status/2128614371291230341",
-      "time": "2026-12-03T22:16:00Z"
-    },
-    {
-      "id": "x-2026-12-02-flood-gaza-tents",
-      "title": "Gaza: storms flood 20,000+ displacement tents; 5-year-old boy drowned near Khan Younis, UN chief alarmed",
-      "lat": 31.36,
-      "lon": 34.27,
-      "level": "orange",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2128495916491612546",
-      "time": "2026-12-03T14:25:00Z"
-    },
-    {
-      "id": "x-2026-12-03-fire-yallingup",
-      "title": "DFES WA: Bushfire Watch and Act – Yallingup (monitor conditions as they are changing)",
-      "lat": -33.65,
-      "lon": 115.03,
-      "level": "orange",
-      "type": "fire",
-      "source_url": "https://x.com/i/status/2128409728535695667",
-      "time": "2026-12-03T08:43:17.000Z"
-    },
-    {
-      "id": "x-2026-12-02-flood-thousand-oaks",
-      "title": "Thousand Oaks / Ventura County: 10+ in. of rain turns streets into rivers, flash flooding",
-      "lat": 34.17,
-      "lon": -118.84,
-      "level": "orange",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2127882416811565431",
-      "time": "2026-12-03T08:41:00Z"
-    },
-    {
       "id": "x-2026-12-03-cyber-iran-us-uk-water-energy",
       "title": "Iran-linked hackers escalate attacks on U.S. and U.K. water and energy systems",
       "lat": 38.9,
@@ -161,56 +221,6 @@
       "type": "cyber",
       "source_url": "https://x.com/i/status/2128366679076057593",
       "time": "2026-12-03T05:52:14.000Z"
-    },
-    {
-      "id": "x-2026-12-03-tornado-east-texas-enhanced",
-      "title": "SPC: Enhanced Risk (3/5) of severe storms and tornadoes today across east Texas and far NW Louisiana",
-      "lat": 32.35,
-      "lon": -95.3,
-      "level": "orange",
-      "type": "tornado",
-      "source_url": "https://x.com/i/status/2128366553057968469",
-      "time": "2026-12-03T05:51:44.000Z"
-    },
-    {
-      "id": "x-2026-12-03-fire-pecom-comodoro",
-      "title": "Fire and explosions at PECOM chemical plant in Comodoro Rivadavia, Argentina; 30 m flames, 15 fire units",
-      "lat": -45.86,
-      "lon": -67.48,
-      "level": "orange",
-      "type": "fire",
-      "source_url": "https://x.com/i/status/2128361877495263607",
-      "time": "2026-12-03T05:33:09.000Z"
-    },
-    {
-      "id": "x-2026-12-03-heat-qld-peninsula-gulf",
-      "title": "BOM: Severe heatwave warning for Queensland Peninsula and Gulf Country",
-      "lat": -17.5,
-      "lon": 141,
-      "level": "orange",
-      "type": "heat",
-      "source_url": "https://x.com/i/status/2128335551854006738",
-      "time": "2026-12-03T03:48:32.000Z"
-    },
-    {
-      "id": "x-2026-12-03-fire-berrigan",
-      "title": "NSW RFS: Watch & Act – Oakenfull Rd grass fire, Berrigan",
-      "lat": -35.66,
-      "lon": 145.81,
-      "level": "orange",
-      "type": "fire",
-      "source_url": "https://x.com/i/status/2128334332724986052",
-      "time": "2026-12-03T03:43:42.000Z"
-    },
-    {
-      "id": "x-2026-12-03-fire-balranald",
-      "title": "NSW RFS: Watch & Act – Sturt Hwy fire south of Balranald",
-      "lat": -34.64,
-      "lon": 143.56,
-      "level": "orange",
-      "type": "fire",
-      "source_url": "https://x.com/i/status/2128309401647730993",
-      "time": "2026-12-03T02:04:38.000Z"
     },
     {
       "id": "x-2026-11-30-cyber-canada-gac-nexcol",
@@ -223,54 +233,174 @@
       "time": "2026-12-03T00:35:00.000Z"
     },
     {
-      "id": "x-2026-12-02-flood-tortilla-flat-ffw",
-      "title": "NWS Phoenix: Flash Flood Warning for Tortilla Flat, AZ",
-      "lat": 33.53,
-      "lon": -111.39,
-      "level": "orange",
+      "id": "x-2026-12-05-flood-wpc-southern-plains",
+      "title": "WPC: scattered flash flooding possible Saturday across the Southern Plains / Ark-La-Tex and the Tennessee Valley on Sunday",
+      "lat": 33,
+      "lon": -94.3,
+      "level": "yellow",
       "type": "flood",
-      "source_url": "https://x.com/i/status/2128257507374043509",
-      "time": "2026-12-02T22:38:25.000Z"
+      "source_url": "https://x.com/i/status/2129143047313141875",
+      "time": "2026-12-05T09:17:00Z"
     },
     {
-      "id": "x-2026-12-02-heat-wa-pilbara",
-      "title": "BOM: Severe heatwave warning for WA (Kimberley, Pilbara, Goldfields, Interior, Central Wheat Belt)",
-      "lat": -22,
-      "lon": 118.5,
-      "level": "orange",
-      "type": "heat",
-      "source_url": "https://x.com/i/status/2128231375576707105",
-      "time": "2026-12-02T20:54:35.000Z"
+      "id": "x-2026-12-05-storm-wa-goldfields-great-southern",
+      "title": "DFES WA: Storm Advice – monitor conditions in parts of the Goldfields-Midlands, Upper Great Southern and Great Southern",
+      "lat": -32.9,
+      "lon": 118.2,
+      "level": "yellow",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2129142186591805451",
+      "time": "2026-12-05T09:13:00Z"
     },
     {
-      "id": "x-2026-12-02-heat-nt-daly-tiwi",
-      "title": "BOM: Severe heatwave warning for NT (Daly, Tiwi, Gregory, Lasseter)",
-      "lat": -13.5,
-      "lon": 130.8,
-      "level": "orange",
-      "type": "heat",
-      "source_url": "https://x.com/i/status/2128218896423374913",
-      "time": "2026-12-02T20:04:59.000Z"
+      "id": "x-2026-12-05-cold-serbia-black-ice",
+      "title": "Black ice causes multiple crashes and long jams on the Belgrade–Šid highway near Ruma, Serbia",
+      "lat": 45,
+      "lon": 19.82,
+      "level": "yellow",
+      "type": "cold",
+      "source_url": "https://x.com/i/status/2128923131431804988",
+      "time": "2026-12-05T09:03:00Z"
     },
     {
-      "id": "x-2026-12-02-heat-sa-nw-pastoral",
-      "title": "BOM: Severe heatwave warning for South Australia's North West Pastoral district",
-      "lat": -27.5,
-      "lon": 133,
-      "level": "orange",
-      "type": "heat",
-      "source_url": "https://x.com/i/status/2128218454922605007",
-      "time": "2026-12-02T20:03:14.000Z"
-    },
-    {
-      "id": "x-2026-12-01-cyber-bred-banque-populaire",
-      "title": "French bank BRED Banque Populaire hit by cyberattack on 1 Dec; some online operations suspended, data breach confirmed",
-      "lat": 48.85,
-      "lon": 2.37,
-      "level": "orange",
+      "id": "x-2026-12-05-cyber-somerset-council",
+      "title": "Somerset Council blocks attempted cyber attack; some services taken offline as a precaution",
+      "lat": 51.015,
+      "lon": -3.1,
+      "level": "yellow",
       "type": "cyber",
-      "source_url": "https://x.com/i/status/2128140074986635635",
-      "time": "2026-12-02T14:51:47.000Z"
+      "source_url": "https://x.com/i/status/2129133125171036549",
+      "time": "2026-12-05T08:37:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cyber-hkicpa",
+      "title": "Hong Kong Institute of CPAs confirms hackers stole data on ~110,000 people",
+      "lat": 22.28,
+      "lon": 114.17,
+      "level": "yellow",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2129128638792503687",
+      "time": "2026-12-05T08:19:00Z"
+    },
+    {
+      "id": "x-2026-12-05-quake-us6000ufvn",
+      "title": "USGS: M6.1 earthquake – southern East Pacific Rise (depth 10 km); PAGER green, no tsunami threat",
+      "lat": -56.0877,
+      "lon": -124.3657,
+      "level": "yellow",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn",
+      "time": "2026-12-05T05:49:35Z"
+    },
+    {
+      "id": "x-2026-12-04-storm-tc-bertrand",
+      "title": "Tropical Cyclone Bertrand (South Indian Ocean, SW of Bengkulu) forecast to strengthen; BNPB warns of heavy rain and 1.25–2.5 m waves",
+      "lat": -5.6,
+      "lon": 87.9,
+      "level": "yellow",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2129075938260639979",
+      "time": "2026-12-05T04:50:00Z"
+    },
+    {
+      "id": "x-2026-12-05-fire-sa-vic-fire-danger",
+      "title": "BOM: Dangerous fire conditions forecast across South Australia and north-west Victoria on Sunday",
+      "lat": -34.2,
+      "lon": 140,
+      "level": "yellow",
+      "type": "fire",
+      "source_url": "https://x.com/i/status/2129014647269318895",
+      "time": "2026-12-05T00:47:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cold-colorado-front-range",
+      "title": "Winter storm for Colorado Front Range Sat night–Sun: 3–7 in. Denver, 5–10 in. Palmer Divide (Winter Storm Watch), winds to 50 mph",
+      "lat": 39.1,
+      "lon": -104.7,
+      "level": "yellow",
+      "type": "cold",
+      "source_url": "https://x.com/i/status/2129014811652743424",
+      "time": "2026-12-05T00:25:00Z"
+    },
+    {
+      "id": "x-2026-12-05-tornado-carthage-ms",
+      "title": "Tornado Warning for 4 central Mississippi counties: radar-confirmed tornado moving toward Carthage (report)",
+      "lat": 32.73,
+      "lon": -89.54,
+      "level": "yellow",
+      "type": "tornado",
+      "source_url": "https://x.com/i/status/2128998538118099272",
+      "time": "2026-12-04T23:43:00Z"
+    },
+    {
+      "id": "x-2026-12-05-tornado-houston-county-al",
+      "title": "NWS Tornado Warning for southeastern Houston County (Dothan area), Alabama",
+      "lat": 31.15,
+      "lon": -85.25,
+      "level": "yellow",
+      "type": "tornado",
+      "source_url": "https://x.com/i/status/2128990994087465382",
+      "time": "2026-12-04T23:13:00Z"
+    },
+    {
+      "id": "x-2026-12-04-quake-us6000ufsm",
+      "title": "USGS: M6.4 earthquake – Fiji region (depth 571 km); PAGER green, no tsunami threat",
+      "lat": -21.8333,
+      "lon": -179.6413,
+      "level": "yellow",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm",
+      "time": "2026-12-04T22:15:57Z"
+    },
+    {
+      "id": "x-2026-12-05-cyber-gskill",
+      "title": "G.SKILL's official website hacked to distribute backdoored lighting-control software (BleepingComputer)",
+      "lat": 25.03,
+      "lon": 121.56,
+      "level": "yellow",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2128972478626267395",
+      "time": "2026-12-04T21:59:00Z"
+    },
+    {
+      "id": "x-2026-12-05-flood-atlanta-i75",
+      "title": "Flash flooding closes northbound I-75 in northwest Atlanta; flash flood alert for six metro counties",
+      "lat": 33.82,
+      "lon": -84.43,
+      "level": "yellow",
+      "type": "flood",
+      "source_url": "https://x.com/i/status/2128920618674610668",
+      "time": "2026-12-04T19:00:00Z"
+    },
+    {
+      "id": "x-2026-12-05-storm-gauteng",
+      "title": "SAWS Yellow Level 2 warnings for thunderstorms, flooding and hail in Gauteng; storm-related power outages in Johannesburg/Tshwane",
+      "lat": -26.2,
+      "lon": 28.05,
+      "level": "yellow",
+      "type": "storm",
+      "source_url": "https://x.com/i/status/2128461822168531109",
+      "time": "2026-12-04T15:25:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cold-balkans-record",
+      "title": "Record cold snap in the Balkans: −22 °C at Sjenica, Serbia, −25 °C at Kosanica, Montenegro; snow in Belgrade",
+      "lat": 43.27,
+      "lon": 20,
+      "level": "yellow",
+      "type": "cold",
+      "source_url": "https://x.com/i/status/2128539515039912249",
+      "time": "2026-12-04T11:52:00Z"
+    },
+    {
+      "id": "x-2026-12-05-cyber-acquia",
+      "title": "Acquia data breach puts customer credentials at risk (SecurityWeek)",
+      "lat": 42.35,
+      "lon": -71.05,
+      "level": "yellow",
+      "type": "cyber",
+      "source_url": "https://x.com/i/status/2128815671173583001",
+      "time": "2026-12-04T11:36:00Z"
     },
     {
       "id": "x-2026-12-04-cyber-thele-gmbh",
@@ -303,16 +433,6 @@
       "time": "2026-12-04T08:16:00Z"
     },
     {
-      "id": "x-2026-12-04-storm-tc-bertrand",
-      "title": "Tropical Cyclone Bertrand (05S), 970 hPa in the South Indian Ocean, forecast to rapidly intensify (Météo-France La Réunion)",
-      "lat": -5.6,
-      "lon": 87.9,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2128740214780948853",
-      "time": "2026-12-04T06:36:00Z"
-    },
-    {
       "id": "x-2026-12-04-cyber-flight-centre",
       "title": "Flight Centre confirms a significant customer data breach",
       "lat": -27.468,
@@ -321,16 +441,6 @@
       "type": "cyber",
       "source_url": "https://x.com/i/status/2128640622839857421",
       "time": "2026-12-04T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-volcano-kanlaon",
-      "title": "PHIVOLCS: Kanlaon at Alert Level 2 – 5 ash emissions and 7 volcanic quakes in 24 h",
-      "lat": 10.412,
-      "lon": 123.132,
-      "level": "yellow",
-      "type": "volcano",
-      "source_url": "https://x.com/i/status/2128626259521659061",
-      "time": "2026-12-03T23:03:00Z"
     },
     {
       "id": "x-2026-12-04-cyber-doordash",
@@ -363,16 +473,6 @@
       "time": "2026-12-03T16:08:00Z"
     },
     {
-      "id": "x-2026-12-04-volcano-semeru-ash-flights",
-      "title": "Mount Semeru ash disrupts Malang–Jakarta flights (~840 passengers affected), East Java",
-      "lat": -8.108,
-      "lon": 112.922,
-      "level": "yellow",
-      "type": "volcano",
-      "source_url": "https://x.com/i/status/2128489620510011738",
-      "time": "2026-12-03T14:00:00Z"
-    },
-    {
       "id": "x-2026-12-04-cyber-zimmer-rohde",
       "title": "Zimmer + Rohde (German interior design brand) confirms cyber attack; RansomHouse lists it",
       "lat": 50.2,
@@ -393,16 +493,6 @@
       "time": "2026-12-03T11:15:00Z"
     },
     {
-      "id": "x-2026-12-03-quake-us6000ufaf",
-      "title": "USGS: M5.7 earthquake – 262 km WSW of Adak, Alaska (depth 18 km)",
-      "lat": 51.1625,
-      "lon": 179.7645,
-      "level": "yellow",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaf",
-      "time": "2026-12-03T10:59:48Z"
-    },
-    {
       "id": "x-2026-12-03-cyber-port-of-rotterdam",
       "title": "Port of Rotterdam Authority discloses data breach after cyberattack (employee personal data exposed)",
       "lat": 51.95,
@@ -413,164 +503,144 @@
       "time": "2026-12-03T09:09:26.000Z"
     },
     {
-      "id": "x-2026-12-03-volcano-mayon",
-      "title": "PHIVOLCS: Mayon's new summit lava dome grew ~63,000 m³ since 13 Nov",
-      "lat": 13.257,
-      "lon": 123.685,
-      "level": "yellow",
-      "type": "volcano",
-      "source_url": "https://x.com/i/status/2128410825228796331",
-      "time": "2026-12-03T08:47:39.000Z"
-    },
-    {
-      "id": "x-2026-12-02-cold-serbia-croatia",
-      "title": "Cold snap: Serbia hits −22 °C, frost and ice warnings in Serbia, Bulgaria, Romania",
-      "lat": 44.79,
-      "lon": 20.45,
-      "level": "yellow",
-      "type": "cold",
-      "source_url": "https://x.com/i/status/2128027006302581196",
-      "time": "2026-12-03T07:34:00Z"
-    },
-    {
-      "id": "x-2026-12-02-storm-arizona-record-rain",
-      "title": "Record December rainfall and severe storms in Arizona/Nevada (Flagstaff, Sierra Vista, Show Low, Las Vegas); flash flood risk",
-      "lat": 35.2,
-      "lon": -111.65,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2128296715187003726",
-      "time": "2026-12-03T04:49:00Z"
-    },
-    {
-      "id": "x-2026-12-03-cyber-bank-of-kyoto",
-      "title": "Bank of Kyoto data breach: personal info of 10,000 customers leaked",
-      "lat": 35,
-      "lon": 135.76,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128334611793301514",
-      "time": "2026-12-03T03:44:48.000Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-mackay-qld",
-      "title": "M5.3 earthquake off Seaforth near Mackay, QLD, felt from the Whitsundays to Townsville; no tsunami threat (BOM)",
-      "lat": -20.64,
-      "lon": 149.35,
-      "level": "yellow",
+      "id": "x-2026-12-05-quake-us6000ufw1",
+      "title": "USGS: M4.5 earthquake – 131 km S of Severo-Kuril’sk, Russia (depth 35 km)",
+      "lat": 49.4939,
+      "lon": 156.1021,
+      "level": "green",
       "type": "quake",
-      "source_url": "https://x.com/i/status/2128329071855571344",
-      "time": "2026-12-03T03:22:47.000Z"
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufw1",
+      "time": "2026-12-05T07:12:36Z"
     },
     {
-      "id": "x-2026-12-03-cyber-proliance-surgeons",
-      "title": "Proliance Surgeons and Omni Insurance data breaches each affect over 1 million people",
-      "lat": 47.61,
-      "lon": -122.33,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128326607370903964",
-      "time": "2026-12-03T03:13:00.000Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000uf91",
-      "title": "USGS: M5.6 earthquake – southeast of Easter Island",
-      "lat": -35.725,
-      "lon": -102.704,
-      "level": "yellow",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf91",
-      "time": "2026-12-03T02:57:05Z"
-    },
-    {
-      "id": "x-2026-12-03-fire-hylands-shoalhaven",
-      "title": "NSW RFS: Advice – Hylands Complex South fire near Jerrawangala lookout, Shoalhaven",
-      "lat": -35,
-      "lon": 150.45,
-      "level": "yellow",
+      "id": "x-2026-12-05-fire-dampier-peninsula",
+      "title": "DFES WA: Bushfire Advice – monitor conditions – Dampier Peninsula (Kimberley)",
+      "lat": -16.9,
+      "lon": 122.9,
+      "level": "green",
       "type": "fire",
-      "source_url": "https://x.com/i/status/2128316012672213083",
-      "time": "2026-12-03T02:30:54.000Z"
+      "source_url": "https://x.com/i/status/2129097697114407197",
+      "time": "2026-12-05T06:17:00Z"
     },
     {
-      "id": "x-2026-12-03-cold-colorado-winter-storm",
-      "title": "NWS Winter Storm Warning south of Denver (Douglas/Elbert/Arapahoe/El Paso): 5–10 in. of snow, gusty winds",
-      "lat": 39.37,
-      "lon": -104.86,
-      "level": "yellow",
-      "type": "cold",
-      "source_url": "https://x.com/i/status/2128278188967051416",
-      "time": "2026-12-03T00:00:36.000Z"
+      "id": "x-2026-12-05-fire-geegully-willare",
+      "title": "DFES WA: Bushfire Advice – monitor conditions – Geegully Creek and Willare (Kimberley)",
+      "lat": -17.73,
+      "lon": 123.64,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://x.com/i/status/2129092775056674885",
+      "time": "2026-12-05T05:57:00Z"
     },
     {
-      "id": "x-2026-12-02-storm-niteroi",
-      "title": "Storm in Niterói / São Gonçalo: fallen trees, power outages, Defesa Civil storm alert",
-      "lat": -22.88,
-      "lon": -43.1,
-      "level": "yellow",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2128275948009091165",
-      "time": "2026-12-02T23:51:42.000Z"
-    },
-    {
-      "id": "x-2026-12-02-flood-wadi-qumran",
-      "title": "Flash flood sweeps through Wadi Qumran near the Dead Sea as heavy rain hits the region",
-      "lat": 31.74,
-      "lon": 35.46,
-      "level": "yellow",
-      "type": "flood",
-      "source_url": "https://x.com/i/status/2128274140142637371",
-      "time": "2026-12-02T23:44:31.000Z"
-    },
-    {
-      "id": "x-2026-12-02-cyber-osaic-wealth",
-      "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
-      "lat": 33.49,
-      "lon": -111.93,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128256127666102524",
-      "time": "2026-12-02T22:32:56.000Z"
-    },
-    {
-      "id": "x-2026-12-02-cyber-perplexity-ai-agent",
-      "title": "Autonomous AI agent attack targeted Perplexity to steal cloud credentials; reportedly breached two other companies",
-      "lat": 37.78,
-      "lon": -122.4,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128235058179801209",
-      "time": "2026-12-02T21:09:13.000Z"
-    },
-    {
-      "id": "x-2026-12-02-cold-skagway-haines",
-      "title": "NWS Winter Storm Warning for Haines and Skagway, Alaska",
-      "lat": 59.46,
-      "lon": -135.31,
-      "level": "yellow",
-      "type": "cold",
-      "source_url": "https://x.com/i/status/2128233213474590873",
-      "time": "2026-12-02T21:01:53.000Z"
-    },
-    {
-      "id": "x-2026-12-02-quake-us6000uf62",
-      "title": "USGS: M5.4 earthquake – 192 km NW of Tobelo, Indonesia",
-      "lat": 2.981,
-      "lon": 126.811,
-      "level": "yellow",
+      "id": "x-2026-12-05-quake-us6000ufuz",
+      "title": "USGS: M4.9 earthquake – 77 km ESE of Pangai, Tonga (depth 10 km)",
+      "lat": -20.1677,
+      "lon": -173.7192,
+      "level": "green",
       "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf62",
-      "time": "2026-12-02T20:07:10Z"
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuz",
+      "time": "2026-12-05T04:15:42Z"
     },
     {
-      "id": "x-2026-12-02-cyber-foxconn",
-      "title": "Foxconn confirms security breach after hackers demand $15 million ransom",
-      "lat": 24.99,
-      "lon": 121.45,
-      "level": "yellow",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128209914896027846",
-      "time": "2026-12-02T19:29:18.000Z"
+      "id": "x-2026-12-05-quake-catanduanes",
+      "title": "PHIVOLCS: M4.4 earthquake off Catanduanes (depth 10 km)",
+      "lat": 13.33,
+      "lon": 124.86,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://x.com/i/status/2129064804786835714",
+      "time": "2026-12-05T04:00:00Z"
+    },
+    {
+      "id": "x-2026-12-05-fire-wagin",
+      "title": "DFES WA: Bushfire Advice – stay informed – Piesseville and Wagin",
+      "lat": -33.31,
+      "lon": 117.35,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://x.com/i/status/2129061528355872884",
+      "time": "2026-12-05T03:53:00Z"
+    },
+    {
+      "id": "x-2026-12-05-quake-us6000ufuw",
+      "title": "USGS: M4.7 earthquake – 232 km E of Lospalos, Timor Leste (depth 10 km)",
+      "lat": -8.2088,
+      "lon": 129.0866,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufuw",
+      "time": "2026-12-05T03:36:38Z"
+    },
+    {
+      "id": "x-2026-12-05-fire-tom-price",
+      "title": "DFES WA: Bushfire Advice – monitor conditions – Mount Sheila and Tom Price (Pilbara)",
+      "lat": -22.69,
+      "lon": 117.79,
+      "level": "green",
+      "type": "fire",
+      "source_url": "https://x.com/i/status/2129048067005702326",
+      "time": "2026-12-05T02:59:00Z"
+    },
+    {
+      "id": "x-2026-12-05-quake-us6000ufui",
+      "title": "USGS: M4.5 earthquake – 77 km SSW of Severo-Kuril’sk, Russia (depth 80 km)",
+      "lat": 49.9926,
+      "lon": 155.9043,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufui",
+      "time": "2026-12-05T02:36:30Z"
+    },
+    {
+      "id": "x-2026-12-04-storm-tc-xavier-06p",
+      "title": "GDACS: Tropical Cyclone Xavier near the Solomon Islands / Vanuatu (green alert)",
+      "lat": -10.7,
+      "lon": 174,
+      "level": "green",
+      "type": "storm",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001354",
+      "time": "2026-12-05T00:00:00Z"
+    },
+    {
+      "id": "x-2026-12-05-quake-davao-felt",
+      "title": "PHIVOLCS: M4.2 earthquake 25 km S of Davao City, felt (depth 28 km)",
+      "lat": 6.85,
+      "lon": 125.67,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://x.com/i/status/2129049762779562087",
+      "time": "2026-12-04T18:53:00Z"
+    },
+    {
+      "id": "x-2026-12-04-quake-us6000ufpy",
+      "title": "USGS: M5 earthquake – Prince Edward Islands region (depth 10 km)",
+      "lat": -43.8307,
+      "lon": 41.571,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufpy",
+      "time": "2026-12-04T18:30:30Z"
+    },
+    {
+      "id": "x-2026-12-04-quake-us6000uflx",
+      "title": "USGS: M5.3 earthquake – 113 km WNW of Lata, Solomon Islands (depth 10 km)",
+      "lat": -10.5212,
+      "lon": 164.7775,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uflx",
+      "time": "2026-12-04T12:47:24Z"
+    },
+    {
+      "id": "x-2026-12-04-quake-us6000ufli",
+      "title": "USGS: M5.1 earthquake – west of Macquarie Island (depth 10 km)",
+      "lat": -54.2123,
+      "lon": 144.0112,
+      "level": "green",
+      "type": "quake",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufli",
+      "time": "2026-12-04T11:07:07Z"
     },
     {
       "id": "x-2026-12-04-quake-us6000ufl5",
@@ -581,6 +651,16 @@
       "type": "quake",
       "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufl5",
       "time": "2026-12-04T09:18:08Z"
+    },
+    {
+      "id": "x-2026-12-05-cold-kashmir-snow",
+      "title": "IMD: season's first significant snowfall in Kashmir and Himachal (4–12 in. in Sonamarg/Gulmarg), heavy falls possible",
+      "lat": 34.08,
+      "lon": 74.8,
+      "level": "green",
+      "type": "cold",
+      "source_url": "https://x.com/i/status/2128450857738121369",
+      "time": "2026-12-04T07:18:00Z"
     },
     {
       "id": "x-2026-12-04-quake-us6000ufjc",
@@ -603,274 +683,44 @@
       "time": "2026-12-04T02:44:21Z"
     },
     {
-      "id": "x-2026-12-03-quake-us6000ufg9",
-      "title": "USGS: M4.9 earthquake – 275 km ESE of Attu Station, Alaska (depth 10 km)",
-      "lat": 51.6909,
-      "lon": 176.7539,
+      "id": "x-2026-12-05-fire-gdacs-1034237",
+      "title": "GDACS: active forest fire in South Sudan",
+      "lat": 9.2868,
+      "lon": 32.7226,
       "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufg9",
-      "time": "2026-12-03T21:37:55Z"
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034237",
+      "time": "2026-12-04T00:00:00Z"
     },
     {
-      "id": "x-2026-12-04-storm-tc-xavier-06p",
-      "title": "Tropical Storm 06P (Xavier) ~800 km NE of Vanuatu, drifting SW",
-      "lat": -10.7,
-      "lon": 174,
+      "id": "x-2026-12-05-fire-gdacs-1034238",
+      "title": "GDACS: active forest fire in South Sudan",
+      "lat": 9.176,
+      "lon": 32.6534,
       "level": "green",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2128594453212618836",
-      "time": "2026-12-03T20:57:00Z"
+      "type": "fire",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034238",
+      "time": "2026-12-04T00:00:00Z"
     },
     {
-      "id": "x-2026-12-04-quake-manhattan-beach",
-      "title": "USGS: M4.0 earthquake off Manhattan Beach, felt across Los Angeles, days after the M5.0",
-      "lat": 33.86,
-      "lon": -118.47,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://x.com/i/status/2128598653665157260",
-      "time": "2026-12-03T20:05:00Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufem",
-      "title": "USGS: M4.7 earthquake – 72 km WSW of Buala, Solomon Islands (depth 96 km)",
-      "lat": -8.4302,
-      "lon": 158.9999,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufem",
-      "time": "2026-12-03T19:25:14Z"
-    },
-    {
-      "id": "x-2026-12-04-cyber-pakistan-airports-ddos",
-      "title": "Dark Storm Team claims DDoS on Pakistan Airports Authority (claim)",
-      "lat": 24.9,
-      "lon": 67.16,
-      "level": "green",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128562312340783215",
-      "time": "2026-12-03T18:49:00Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufdw",
-      "title": "USGS: M5 earthquake – 7 km WNW of Tonosí, Panama (depth 10 km)",
-      "lat": 7.4212,
-      "lon": -80.5021,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufdw",
-      "time": "2026-12-03T17:42:52Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufbh",
-      "title": "USGS: M4.9 earthquake – Tonga region (depth 10 km)",
-      "lat": -17.2074,
-      "lon": -171.0645,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufbh",
-      "time": "2026-12-03T16:03:11Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufb4",
-      "title": "USGS: M4.7 earthquake – northern Mid-Atlantic Ridge (depth 10 km)",
-      "lat": 45.655,
-      "lon": -27.7795,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufb4",
-      "time": "2026-12-03T14:15:06Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufap",
-      "title": "USGS: M5.4 earthquake – 21 km ESE of Tosya, Turkey (depth 10 km)",
-      "lat": 40.9149,
-      "lon": 34.2592,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufap",
-      "time": "2026-12-03T12:01:41Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufaj",
-      "title": "USGS: M5.3 earthquake – 64 km NNW of Ende, Indonesia (depth 10 km)",
-      "lat": -8.3127,
-      "lon": 121.4202,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufaj",
-      "time": "2026-12-03T11:32:08Z"
-    },
-    {
-      "id": "x-2026-12-03-cyber-nvidia-inc-claim",
-      "title": "INC Ransom lists NVIDIA on its leak site (claim)",
-      "lat": 37.37,
-      "lon": -121.96,
-      "level": "green",
-      "type": "cyber",
-      "source_url": "https://x.com/i/status/2128424630922727616",
-      "time": "2026-12-03T09:42:30.000Z"
-    },
-    {
-      "id": "x-2026-12-03-quake-us6000ufa2",
-      "title": "USGS: M4.9 earthquake – Mariana Islands region",
-      "lat": 21.374,
-      "lon": 145.317,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufa2",
-      "time": "2026-12-03T08:54:42Z"
-    },
-    {
-      "id": "x-2026-12-03-storm-lpa-mindanao",
-      "title": "PAGASA: Low pressure area 275 km east of General Santos City (low chance of development)",
-      "lat": 6.1,
-      "lon": 127.65,
-      "level": "green",
-      "type": "storm",
-      "source_url": "https://x.com/i/status/2128310804722352478",
-      "time": "2026-12-03T02:10:12.000Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034213",
+      "id": "x-2026-12-05-fire-gdacs-1034241",
       "title": "GDACS: active forest fire in Australia",
-      "lat": -18.7703,
-      "lon": 145.6998,
+      "lat": -19.5367,
+      "lon": 123.6393,
       "level": "green",
       "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034213",
-      "time": "2026-12-03T00:00:00Z"
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034241",
+      "time": "2026-12-04T00:00:00Z"
     },
     {
-      "id": "x-2026-12-02-quake-us6000uf7v",
-      "title": "USGS: M4.5 earthquake – south of the Kermadec Islands",
-      "lat": -32.992,
-      "lon": -179.78,
+      "id": "x-2026-12-05-flood-gdacs-1104314",
+      "title": "GDACS: green flood alert in Iraq",
+      "lat": 35.4719,
+      "lon": 44.3954,
       "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf7v",
-      "time": "2026-12-02T23:47:31Z"
-    },
-    {
-      "id": "x-2026-12-02-volcano-kilauea",
-      "title": "Kīlauea: Halemaʻumaʻu eruption glow observed at southwest vents",
-      "lat": 19.41,
-      "lon": -155.28,
-      "level": "green",
-      "type": "volcano",
-      "source_url": "https://x.com/i/status/2128274804772110552",
-      "time": "2026-12-02T23:47:09.000Z"
-    },
-    {
-      "id": "x-2026-12-02-quake-us6000uf6s",
-      "title": "USGS: M4.9 earthquake – 237 km WSW of Adak, Alaska",
-      "lat": 51.446,
-      "lon": -179.999,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf6s",
-      "time": "2026-12-02T21:47:41Z"
-    },
-    {
-      "id": "x-2026-12-02-quake-us6000uf5f",
-      "title": "USGS: M5.1 earthquake – 166 km SSW of ‘Ohonua, Tonga",
-      "lat": -22.718,
-      "lon": -175.609,
-      "level": "green",
-      "type": "quake",
-      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf5f",
-      "time": "2026-12-02T19:05:44Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034225",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -16.3991,
-      "lon": 144.5415,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034225",
-      "time": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034226",
-      "title": "GDACS: active forest fire in Nigeria",
-      "lat": 11.813,
-      "lon": 4.9791,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034226",
-      "time": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034214",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -18.6487,
-      "lon": 145.6876,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034214",
-      "time": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034218",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -20.4175,
-      "lon": 134.822,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034218",
-      "time": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034210",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -17.4753,
-      "lon": 126.0433,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034210",
-      "time": "2026-12-02T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034197",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -14.4406,
-      "lon": 133.8853,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034197",
-      "time": "2026-12-01T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034229",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -15.2037,
-      "lon": 135.3286,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034229",
-      "time": "2026-12-01T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034205",
-      "title": "GDACS: active forest fire in Chad",
-      "lat": 10.4586,
-      "lon": 17.9341,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034205",
-      "time": "2026-12-01T00:00:00Z"
-    },
-    {
-      "id": "x-2026-12-04-fire-gdacs-1034198",
-      "title": "GDACS: active forest fire in Australia",
-      "lat": -14.7115,
-      "lon": 133.5749,
-      "level": "green",
-      "type": "fire",
-      "source_url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034198",
-      "time": "2026-12-01T00:00:00Z"
+      "type": "flood",
+      "source_url": "https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104314",
+      "time": "2026-12-02T01:00:00Z"
     }
   ]
 }
