@@ -10,6 +10,8 @@ import type { LayerPrefs, UserLocation } from "@/lib/atlas/store";
 import { mergeLayers, useAtlas } from "@/lib/atlas/store";
 import { ICE_STOPS } from "@/lib/atlas/weather-colors";
 import { CYBER_COLOR, type CyberMarker } from "@/lib/atlas/cyber";
+import { CATEGORY_BY_ID, LAUNCH_PAD_COLOR } from "@/lib/markers/categories";
+import type { SpaceMarker } from "@/lib/space/types";
 import { setBase, watchBase } from "@/lib/atlas/basemap";
 import { clearFrameLayers, frameLoaded, recoloredTiles, registerRadarProtocol, setFrameLayers, showFrame } from "@/lib/atlas/radar-frames";
 
@@ -38,6 +40,8 @@ type Props = {
   ice: { lat: number; lon: number; code: number; name: string }[];
   /** Cyber attacks from the daily scan (markers only). */
   cyber?: CyberMarker[];
+  /** Other X scan rows, NASA fireballs and launch-day pads (already filtered by the layer toggles). */
+  extra?: SpaceMarker[];
 };
 
 function volcanoStatus(year: number | null, eruptingNow: boolean): "erupting" | "restless" | "dormant" {
@@ -242,6 +246,25 @@ export function HazardMap(props: Props) {
       dead = true;
     };
   }, [ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    const source = map.getSource("extra") as GeoJSONSource | undefined;
+    if (!source) return;
+    const features = (props.extra ?? []).map((item) => ({
+      type: "Feature" as const,
+      properties: {
+        id: item.id,
+        title: item.title,
+        launch: item.type === "launch",
+        color: CATEGORY_BY_ID.get(item.type)?.legendColor ?? KIND_COLOR.other,
+        weight: CYBER_WEIGHT[item.level] ?? 4.8,
+      },
+      geometry: { type: "Point" as const, coordinates: [item.lon, item.lat] },
+    }));
+    source.setData({ type: "FeatureCollection", features });
+  }, [ready, props.extra]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -455,7 +478,8 @@ export function HazardMap(props: Props) {
     const tip = tipRef.current;
     if (!tip || !map.getLayer("events-circle")) return;
     const hitCyber = map.getLayer("cyber-dot") ? map.queryRenderedFeatures([x, y], { layers: ["cyber-dot"] })[0] : undefined;
-    const hitEvent = hitCyber ?? map.queryRenderedFeatures([x, y], { layers: ["events-circle"] })[0];
+    const hitExtra = !hitCyber && map.getLayer("extra-dot") ? map.queryRenderedFeatures([x, y], { layers: ["extra-launch", "extra-dot"] })[0] : undefined;
+    const hitEvent = hitCyber ?? hitExtra ?? map.queryRenderedFeatures([x, y], { layers: ["events-circle"] })[0];
     const hitVolcano = map.getLayer("volcano-dot")
       ? map.queryRenderedFeatures([x, y], { layers: ["volcano-dot"] })[0]
       : undefined;
@@ -472,7 +496,9 @@ export function HazardMap(props: Props) {
     const hitCountry = map.queryRenderedFeatures([x, y], { layers: ["countries-fill"] })[0];
     const eventId = hitCyber
       ? `cyber:${String(hitCyber.properties?.id ?? "")}`
-      : hitEvent
+      : hitExtra
+        ? `extra:${String(hitExtra.properties?.id ?? "")}`
+        : hitEvent
         ? String(hitEvent.properties?.id ?? "")
         : "";
     const volcanoId = hitVolcano ? String(hitVolcano.properties?.id ?? "") : "";
@@ -559,6 +585,24 @@ export function HazardMap(props: Props) {
     const narrow = window.matchMedia("(max-width: 767px)").matches;
     const hitCyber = map.getLayer("cyber-dot") ? map.queryRenderedFeatures([x, y], { layers: ["cyber-dot"] })[0] : undefined;
     const cyber = hitCyber ? propsRef.current.cyber?.find((item) => item.id === String(hitCyber.properties?.id ?? "")) : undefined;
+    const hitExtra = !cyber && map.getLayer("extra-dot") ? map.queryRenderedFeatures([x, y], { layers: ["extra-launch", "extra-dot"] })[0] : undefined;
+    const extra = hitExtra ? propsRef.current.extra?.find((item) => item.id === String(hitExtra.properties?.id ?? "")) : undefined;
+    if (extra) {
+      showCard(
+        x,
+        y,
+        extra.title,
+        [
+          { label: "Type", value: CATEGORY_BY_ID.get(extra.type)?.label ?? extra.type },
+          { label: "Level", value: extra.level },
+          { label: extra.type === "launch" ? "Liftoff" : "When", value: extra.time ? ago(extra.time) : "" },
+          { label: "Details", value: extra.detail ?? "" },
+          { label: "Source", value: extra.source },
+        ],
+        extra.source_url || undefined,
+      );
+      return;
+    }
     if (cyber) {
       showCard(
         x,
@@ -657,6 +701,19 @@ export function HazardMap(props: Props) {
         return;
       }
     }
+    if (eventId.startsWith("extra:")) {
+      const extra = propsRef.current.extra?.find((item) => item.id === eventId.slice(6));
+      if (extra) {
+        const head = document.createElement("p");
+        head.className = "font-medium";
+        head.textContent = extra.title;
+        const sub = document.createElement("p");
+        sub.className = "mt-1 text-xs text-muted";
+        sub.textContent = `${CATEGORY_BY_ID.get(extra.type)?.label ?? extra.type} · ${extra.source}${extra.time ? ` · ${ago(extra.time)}` : ""}`;
+        tip.append(head, sub);
+        return;
+      }
+    }
     const event = propsRef.current.events.find((item) => item.id === eventId);
     const country = propsRef.current.countries.find((item) => item.id === iso);
     const title = document.createElement("p");
@@ -725,6 +782,25 @@ const ICE_COLOR = [
   ...ICE_STOPS.flatMap(([code, color]) => [code, color]),
   ICE_STOPS[0][1],
 ] as unknown as ExpressionSpecification;
+
+/** Launch-day pad marker: red inverted triangle with a white outline (2x pixel ratio). */
+function launchPadImage(): ImageData {
+  const size = 44;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  ctx.beginPath();
+  ctx.moveTo(4, 6);
+  ctx.lineTo(size - 4, 6);
+  ctx.lineTo(size / 2, size - 3);
+  ctx.closePath();
+  ctx.fillStyle = LAUNCH_PAD_COLOR;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#ffffff";
+  ctx.stroke();
+  return ctx.getImageData(0, 0, size, size);
+}
 
 function addBase(map: MlMap) {
   setBase(map, 0);
@@ -875,6 +951,41 @@ function addBase(map: MlMap) {
       "circle-stroke-width": ["case", ["boolean", ["feature-state", "selected"], false], 2.5, 1],
       "circle-opacity": 0.95,
     },
+  });
+  map.addSource("extra", { type: "geojson", data: EMPTY });
+  if (!map.hasImage("launch-pad")) map.addImage("launch-pad", launchPadImage(), { pixelRatio: 2 });
+  const notLaunch = ["!", ["get", "launch"]] as unknown as FilterSpecification;
+  map.addLayer({
+    id: "extra-glow",
+    type: "circle",
+    source: "extra",
+    filter: notLaunch,
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["*", ["get", "weight"], 1.1], 6, ["*", ["get", "weight"], 2.4]],
+      "circle-color": ["get", "color"],
+      "circle-blur": 0.75,
+      "circle-opacity": 0.45,
+    },
+  });
+  map.addLayer({
+    id: "extra-dot",
+    type: "circle",
+    source: "extra",
+    filter: notLaunch,
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["*", ["get", "weight"], 0.55], 6, ["*", ["get", "weight"], 1.35]],
+      "circle-color": ["get", "color"],
+      "circle-stroke-color": "#070b12",
+      "circle-stroke-width": 1,
+      "circle-opacity": 0.95,
+    },
+  });
+  map.addLayer({
+    id: "extra-launch",
+    type: "symbol",
+    source: "extra",
+    filter: ["get", "launch"] as unknown as FilterSpecification,
+    layout: { "icon-image": "launch-pad", "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-anchor": "bottom" },
   });
   map.addSource("cyber", { type: "geojson", data: EMPTY });
   map.addLayer({

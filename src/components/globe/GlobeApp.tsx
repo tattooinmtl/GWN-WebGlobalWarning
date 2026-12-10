@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ExternalLink, Globe2, Layers, LocateFixed, Minus, Moon, Plus, Sun, Waves, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink, Globe2, Layers, LocateFixed, Minus, Moon, Plus, RotateCcw, Sun, Waves, X } from "lucide-react";
 import { loadAtlas } from "@/lib/disasters/api";
 import { DEPTHS, LAYER_BY_ID, dayStamp, defaultSettings, tileTemplate } from "@/lib/copernicus/layers";
 import { formatLatLon, type SkyState } from "@/lib/globe/astro";
@@ -13,21 +13,25 @@ import {
   TYPE_EMOJI,
   WINDOWS,
   fromDisaster,
-  quakeLevel,
-  parseXMarkers,
   type GlobeMarker,
   type WarnLevel,
   type WindowId,
 } from "@/lib/globe/events";
-import type { GlobeEngine, LayerState, QuakePoint } from "./engine";
+import { CATEGORIES, normalizeType, type CategoryId } from "@/lib/markers/categories";
+import { dedupeLaunches, extraMarkers, isLaunchDay, loadSpace, loadXFile } from "@/lib/markers/site";
+import { SPACEX_ARCHIVE_URL } from "@/lib/space/types";
+import { isSpaceX, type Launch } from "@/lib/space/ll2";
+import { computeTrack } from "@/lib/space/trajectory";
+import type { GlobeEngine, LayerState, QuakePoint, TrackMode } from "./engine";
+import { AsteroidSection, SpaceXSection, countdown, formatTorontoShort, landingText, type SpaceXRangeId } from "./SpacePanel";
 
 /** Static markers written by the daily X scan (schema: public/data/X-MARKERS.md). */
-export const X_MARKERS_URL = "/data/x-markers.json";
-const USGS_HOUR = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson";
+export { X_MARKERS_URL } from "@/lib/markers/site";
 const USGS_MONTH = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson";
 
 type Toggles = {
   clouds: boolean;
+  /** Retired from the panel (Dec 2026: the globe keeps only live cloud coverage); kept so the engine stays off. */
   precip: boolean;
   quakeHeat: boolean;
   faultsActive: boolean;
@@ -54,6 +58,23 @@ const DEFAULT_TOGGLES: Toggles = {
   moon: true,
 };
 
+const ALL_CATEGORIES_ON = Object.fromEntries(CATEGORIES.map((c) => [c.id, true])) as Record<CategoryId, boolean>;
+
+/**
+ * Collapsible panel sections, in order. To add a new set of toggles later, add an id here and render it in
+ * `renderSection` below (the panel keeps its layout; each section folds independently).
+ */
+const PANEL_SECTIONS = ["categories", "spacex", "asteroids", "layers", "sources"] as const;
+type SectionId = (typeof PANEL_SECTIONS)[number];
+const SECTION_TITLES: Record<SectionId, string> = {
+  categories: "Categories",
+  spacex: "SpaceX launches",
+  asteroids: "Asteroid close passes",
+  layers: "Globe layers",
+  sources: "Sources",
+};
+const SECTIONS_OPEN: Record<SectionId, boolean> = { categories: true, spacex: true, asteroids: false, layers: false, sources: false };
+
 export function GlobeApp() {
   const [client] = useState(
     () => new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } }),
@@ -74,7 +95,11 @@ function GlobeInner() {
   const [states, setStates] = useState<Record<string, { state: LayerState; note?: string }>>({});
   const [sky, setSky] = useState<SkyState | null>(null);
   const [picked, setPicked] = useState<GlobeMarker | null>(null);
-  const [windowId, setWindowId] = useState<WindowId>("1h");
+  const [windowId, setWindowId] = useState<WindowId>("all");
+  const [cats, setCats] = useState<Record<CategoryId, boolean>>(ALL_CATEGORIES_ON);
+  const [open, setOpen] = useState<Record<SectionId, boolean>>(SECTIONS_OPEN);
+  const [range, setRange] = useState<SpaceXRangeId>("30d");
+  const [replay, setReplay] = useState<{ launch: Launch; nonce: number } | null>(null);
   const [minLevel, setMinLevel] = useState<WarnLevel>("green");
   const [panelOpen, setPanelOpen] = useState(true);
   // 0 until mounted so the server render and the first client render match (no hydration mismatch).
@@ -97,12 +122,26 @@ function GlobeInner() {
   });
   const xMarkers = useQuery({
     queryKey: ["globe-x-markers"],
-    queryFn: async () => {
-      const res = await fetch(`${X_MARKERS_URL}?t=${Math.floor(Date.now() / 300_000)}`);
-      if (!res.ok) return [];
-      return parseXMarkers(await res.json());
-    },
+    queryFn: loadXFile,
     refetchInterval: 300_000,
+  });
+  // Fireballs, asteroids and launches (server-cached; see src/routes/api/space.ts).
+  const space = useQuery({
+    queryKey: ["space"],
+    queryFn: loadSpace,
+    refetchInterval: 15 * 60_000,
+    staleTime: 10 * 60_000,
+  });
+  // Static SpaceX archive (10 years), loaded when the SpaceX section is open.
+  const archive = useQuery({
+    queryKey: ["spacex-archive"],
+    queryFn: async (): Promise<Launch[]> => {
+      const res = await fetch(SPACEX_ARCHIVE_URL);
+      if (!res.ok) throw new Error(`archive ${res.status}`);
+      return ((await res.json()) as { launches: Launch[] }).launches;
+    },
+    enabled: open.spacex,
+    staleTime: Infinity,
   });
   const quakes = useQuery({
     queryKey: ["globe-usgs-month"],
@@ -115,42 +154,6 @@ function GlobeInner() {
     },
     enabled: toggles.quakeHeat,
     staleTime: 600_000,
-  });
-
-  // USGS "all quakes, past hour" (every magnitude) — the densest true last-hour source.
-  const hourQuakes = useQuery({
-    queryKey: ["globe-usgs-hour"],
-    queryFn: async (): Promise<GlobeMarker[]> => {
-      const res = await fetch(USGS_HOUR);
-      const json = (await res.json()) as {
-        features: {
-          id: string;
-          geometry: { coordinates: number[] };
-          properties: { mag: number | null; place: string | null; time: number; url: string; title: string; alert: string | null };
-        }[];
-      };
-      return json.features
-        .filter((f) => f.geometry)
-        .map((f) => {
-          const mag = f.properties.mag ?? 0;
-          const alert = f.properties.alert;
-          let level = quakeLevel(mag);
-          if (alert === "red" || alert === "orange") level = alert;
-          return {
-            id: `usgs:${f.id}`,
-            title: f.properties.title,
-            lat: f.geometry.coordinates[1],
-            lon: f.geometry.coordinates[0],
-            level,
-            type: "quake",
-            source_url: f.properties.url,
-            time: new Date(f.properties.time).toISOString(),
-            source: "USGS",
-            detail: `M${mag.toFixed(1)} · depth ${f.geometry.coordinates[2]?.toFixed(0) ?? "?"} km`,
-          };
-        });
-    },
-    refetchInterval: 60_000,
   });
 
   useEffect(() => {
@@ -226,15 +229,20 @@ function GlobeInner() {
     void e.setOverlay("precip", toggles.precip, { precipTemplate });
   }, [engineReady, toggles.precip, precipTemplate]);
   // Cyber attacks from the daily scan join the heat map (in their own magenta).
+  // Cyber attacks are heat only on the globe (markers on the 2D map), so the Cyber category drives the heat layer too.
   const cyberHeat = useMemo(
-    () => (xMarkers.data ?? []).filter((m) => m.type === "cyber").map((m) => ({ lat: m.lat, lon: m.lon, level: m.level })),
-    [xMarkers.data],
+    () =>
+      cats.cyber && toggles.x
+        ? (xMarkers.data ?? []).filter((m) => m.type === "cyber").map((m) => ({ lat: m.lat, lon: m.lon, level: m.level }))
+        : [],
+    [xMarkers.data, cats.cyber, toggles.x],
   );
+  const heatOn = toggles.quakeHeat || cyberHeat.length > 0;
   useEffect(() => {
     const e = engineRef.current;
     if (!e || (toggles.quakeHeat && !quakes.data && !quakes.isError)) return;
-    void e.setOverlay("quakeHeat", toggles.quakeHeat, { quakes: quakes.data ?? [], cyber: cyberHeat });
-  }, [engineReady, toggles.quakeHeat, quakes.data, quakes.isError, cyberHeat]);
+    void e.setOverlay("quakeHeat", heatOn, { quakes: toggles.quakeHeat ? (quakes.data ?? []) : [], cyber: cyberHeat });
+  }, [engineReady, heatOn, toggles.quakeHeat, quakes.data, quakes.isError, cyberHeat]);
   useEffect(() => {
     const e = engineRef.current;
     if (!e) return;
@@ -254,15 +262,19 @@ function GlobeInner() {
   }, [engineReady, toggles.moon]);
 
   // Markers + feed
-  const allMarkers = useMemo(() => {
-    const byId = new Map<string, GlobeMarker>();
-    if (toggles.live) {
-      for (const m of (atlas.data?.events ?? []).map(fromDisaster)) byId.set(m.id, m);
-      for (const m of hourQuakes.data ?? []) if (!byId.has(m.id)) byId.set(m.id, m);
-    }
+  // Same set as the 2D map: live hazard feeds + every X scan row + fireballs + launch-day pins.
+  const minuteNow = Math.floor(now / 60_000) * 60_000;
+  const totalMarkers = useMemo(() => {
+    const live = toggles.live ? (atlas.data?.events ?? []).map(fromDisaster) : [];
     const x = toggles.x ? (xMarkers.data ?? []) : [];
-    return [...byId.values(), ...x];
-  }, [atlas.data, hourQuakes.data, xMarkers.data, toggles.live, toggles.x]);
+    return [...live, ...extraMarkers(x, space.data, minuteNow || Date.now())].map((m) => ({ ...m, type: normalizeType(m.type) }));
+  }, [atlas.data, xMarkers.data, space.data, toggles.live, toggles.x, minuteNow]);
+  const catCounts = useMemo(() => {
+    const c = {} as Record<string, number>;
+    for (const m of totalMarkers) c[m.type] = (c[m.type] ?? 0) + 1;
+    return c;
+  }, [totalMarkers]);
+  const allMarkers = useMemo(() => totalMarkers.filter((m) => cats[m.type as CategoryId] !== false), [totalMarkers, cats]);
 
   const windowMs = WINDOWS.find((w) => w.id === windowId)?.ms ?? Infinity;
   const nowBucket = Math.floor(now / 60_000);
@@ -276,16 +288,52 @@ function GlobeInner() {
 
   // If nothing at all happened in the last hour, widen once to 6 h so the globe is not empty on arrival.
   useEffect(() => {
-    if (autoWidened || !now || atlas.isLoading || hourQuakes.isLoading || windowId !== "1h") return;
+    if (autoWidened || !now || atlas.isLoading || windowId !== "1h") return;
     setAutoWidened(true);
     if (shown.length === 0 && allMarkers.length > 0) setWindowId("6h");
-  }, [autoWidened, now, atlas.isLoading, hourQuakes.isLoading, windowId, shown.length, allMarkers.length]);
+  }, [autoWidened, now, atlas.isLoading, windowId, shown.length, allMarkers.length]);
 
   const shownKey = shown.map((m) => `${m.id}:${m.level}`).join("|");
   useEffect(() => {
-    engineRef.current?.setMarkers(shown);
+    engineRef.current?.setMarkers(shown.filter((m) => m.type !== "cyber"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engineReady, shownKey]);
+
+  // ---- launches ----
+  const allLaunches = useMemo(
+    () => dedupeLaunches(archive.data ?? [], space.data?.recent ?? [], space.data?.upcoming ?? []),
+    [archive.data, space.data],
+  );
+  const spacexPast = useMemo(() => allLaunches.filter((l) => isSpaceX(l)), [allLaunches]);
+  const spacexUpcoming = useMemo(
+    () =>
+      allLaunches
+        .filter((l) => isSpaceX(l) && Date.parse(l.net) > minuteNow - 3 * 3600_000 && !/Success|Failure/.test(l.status))
+        .sort((a, b) => Date.parse(a.net) - Date.parse(b.net)),
+    [allLaunches, minuteNow],
+  );
+  // Launch-day flights draw live (any provider); the picked archive flight replays.
+  const liveLaunches = useMemo(
+    () => (cats.launch && minuteNow ? dedupeLaunches(space.data?.recent ?? [], space.data?.upcoming ?? []).filter((l) => isLaunchDay(l, minuteNow)) : []),
+    [space.data, cats.launch, minuteNow],
+  );
+  const liveKey = liveLaunches.map((l) => `${l.id}:${l.net}`).join("|");
+  const replayTrack = useMemo(() => (replay ? computeTrack(replay.launch) : null), [replay]);
+  useEffect(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    const list: { track: ReturnType<typeof computeTrack>; mode: TrackMode }[] = liveLaunches
+      .filter((l) => l.id !== replay?.launch.id)
+      .map((l) => ({ track: computeTrack(l), mode: "live" as const }));
+    if (replayTrack) list.push({ track: replayTrack, mode: replayTrack.launchMs > Date.now() ? "live" : "replay" });
+    e.setTracks(list);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [engineReady, liveKey, replayTrack, replay?.nonce]);
+
+  function pickLaunch(l: Launch) {
+    setReplay({ launch: l, nonce: Date.now() });
+    engineRef.current?.flyTo(l.pad.lat - 4, l.pad.lon + 12, 2.9);
+  }
 
   const counts = useMemo(() => {
     const c: Record<WarnLevel, number> = { green: 0, yellow: 0, orange: 0, red: 0 };
@@ -310,6 +358,85 @@ function GlobeInner() {
     setPicked(m);
     engineRef.current?.select(m.id, true);
   };
+
+  const launchById = (markerId: string) => allLaunches.find((l) => `launch:${l.id}` === markerId) ?? null;
+  const pickedLaunch = picked?.type === "launch" ? launchById(picked.id) : null;
+
+  function renderSection(id: SectionId) {
+    switch (id) {
+      case "categories":
+        return (
+          <>
+            {CATEGORIES.map((c) => (
+              <Toggle
+                key={c.id}
+                label={`${c.emoji} ${c.label}${c.id === "cyber" ? " (heat)" : ""} · ${catCounts[c.id] ?? 0}`}
+                swatch={c.id === "launch" ? "#ff2d2d" : c.legendColor}
+                on={cats[c.id]}
+                onClick={() => setCats((v) => ({ ...v, [c.id]: !v[c.id] }))}
+              />
+            ))}
+            <p className="px-1.5 pt-1 text-[10px] text-muted">
+              Classic hazards are colored by warning level; volcano, fireball, re-entry, launch and cyber use their own
+              colors. Cyber attacks show as heat on the globe.
+            </p>
+          </>
+        );
+      case "spacex":
+        return (
+          <>
+            {replay && replayTrack ? (
+              <ReplayCard
+                launch={replay.launch}
+                track={replayTrack}
+                now={now}
+                onAgain={() => setReplay((r) => (r ? { ...r, nonce: Date.now() } : r))}
+                onClear={() => setReplay(null)}
+              />
+            ) : null}
+            <SpaceXSection
+              past={spacexPast}
+              upcoming={spacexUpcoming}
+              now={now}
+              range={range}
+              onRange={setRange}
+              selectedId={replay?.launch.id ?? null}
+              onPick={pickLaunch}
+              loading={archive.isLoading || space.isLoading}
+              note={space.data?.sources.some((src) => src.id !== "fireballs" && src.id !== "asteroids" && !src.ok) ? "live launch feed is catching up" : null}
+            />
+          </>
+        );
+      case "asteroids":
+        return <AsteroidSection list={space.data?.asteroids ?? []} now={now} />;
+      case "layers":
+        return (
+          <>
+            <Toggle label="Live cloud coverage (satellite IR, 10 min)" on={toggles.clouds} onClick={() => set("clouds")} st={states.clouds} />
+            <Toggle label="Heatmap: quakes (30 days)" on={toggles.quakeHeat} onClick={() => set("quakeHeat")} st={states.quakeHeat} />
+            <Toggle label="Active faults" swatch="#ff4d2e" on={toggles.faultsActive} onClick={() => set("faultsActive")} st={states.faults} />
+            <Toggle label="Dormant faults" swatch="#9fb4c8" on={toggles.faultsDormant} onClick={() => set("faultsDormant")} />
+            <Toggle label="City lights at night" on={toggles.night} onClick={() => set("night")} />
+            <Toggle label="Moon" on={toggles.moon} onClick={() => set("moon")} />
+            <Toggle label="Sentinel-2 cloudless imagery (EOX)" on={toggles.s2} onClick={() => set("s2")} st={states.s2} />
+          </>
+        );
+      case "sources":
+        return (
+          <>
+            <Toggle label="Live hazard feeds" on={toggles.live} onClick={() => set("live")} st={atlas.isError ? { state: "error", note: "feeds failed" } : undefined} />
+            <Toggle label={`X scan markers (${xMarkers.data?.length ?? 0})`} on={toggles.x} onClick={() => set("x")} />
+            {(space.data?.sources ?? []).map((src) => (
+              <p key={src.id} className="flex items-center gap-2 px-1.5 text-[11px]">
+                <span className={`size-1.5 rounded-full ${src.ok ? "bg-[#3ddc84]" : "bg-crimson"}`} />
+                <span className="flex-1 truncate">{src.label}</span>
+                <span className="text-muted">{src.ok ? src.count : (src.error ?? "error")}</span>
+              </p>
+            ))}
+          </>
+        );
+    }
+  }
 
   const utc = now ? new Date(now).toISOString().slice(11, 19) : "--:--:--";
   const daylight =
@@ -342,7 +469,7 @@ function GlobeInner() {
           <div className="cm-title">
             <p className="font-display text-base font-bold tracking-[0.12em] uppercase sm:text-lg">3D Globe</p>
             <p className="text-[11px] text-muted">
-              {utc} UTC · {atlas.isFetching ? "updating feeds…" : `${allMarkers.length} live markers`}
+              {utc} UTC · {atlas.isFetching ? "updating feeds…" : `${totalMarkers.length} markers`}
             </p>
             {daylight ? <p className="text-[11px] text-cream">You&apos;re in {daylight}</p> : null}
           </div>
@@ -431,6 +558,14 @@ function GlobeInner() {
                 {formatLatLon(picked.lat, picked.lon)}
               </p>
               {picked.detail && <p className="mt-1 text-xs text-muted">{picked.detail}</p>}
+              {pickedLaunch ? (
+                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-mono">{countdown(pickedLaunch.net, now)}</span>
+                  <button type="button" className="rounded border border-line px-2 py-0.5 hover:bg-panel-2" onClick={() => pickLaunch(pickedLaunch)}>
+                    Show trajectory (approx.)
+                  </button>
+                </div>
+              ) : null}
               {picked.source_url ? (
                 <a
                   href={picked.source_url}
@@ -477,25 +612,17 @@ function GlobeInner() {
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-            <Section title="Weather">
-              <Toggle label="Clouds (satellite IR, 10 min)" on={toggles.clouds} onClick={() => set("clouds")} st={states.clouds} />
-              <Toggle label="Precipitation radar (RainViewer)" on={toggles.precip} onClick={() => set("precip")} st={states.precip} />
-            </Section>
-            <Section title="Earth">
-              <Toggle label="Heatmap: quakes (30 days) + cyber attacks" on={toggles.quakeHeat} onClick={() => set("quakeHeat")} st={states.quakeHeat} />
-              <Toggle label="Active faults" swatch="#ff4d2e" on={toggles.faultsActive} onClick={() => set("faultsActive")} st={states.faults} />
-              <Toggle label="Dormant faults" swatch="#9fb4c8" on={toggles.faultsDormant} onClick={() => set("faultsDormant")} />
-              <Toggle label="City lights at night" on={toggles.night} onClick={() => set("night")} />
-              <Toggle label="Moon" on={toggles.moon} onClick={() => set("moon")} />
-            </Section>
-            <Section title="Copernicus">
-              <Toggle label="Sentinel-2 cloudless imagery (EOX)" on={toggles.s2} onClick={() => set("s2")} st={states.s2} />
-              <Toggle label="Sea temperature (Copernicus Marine)" on={toggles.sst} onClick={() => set("sst")} st={states.sst} />
-            </Section>
-            <Section title="Markers">
-              <Toggle label="Live hazard feeds" on={toggles.live} onClick={() => set("live")} st={atlas.isError ? { state: "error", note: "feeds failed" } : undefined} />
-              <Toggle label={`X scan markers (${xMarkers.data?.length ?? 0})`} on={toggles.x} onClick={() => set("x")} />
-            </Section>
+            {PANEL_SECTIONS.map((id) => (
+              <Fold
+                key={id}
+                title={SECTION_TITLES[id]}
+                open={open[id]}
+                onToggle={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}
+                badge={id === "asteroids" ? String(space.data?.asteroids.length ?? "") : id === "categories" ? String(totalMarkers.length) : ""}
+              >
+                {renderSection(id)}
+              </Fold>
+            ))}
 
             <div className="border-t border-line px-3 pt-3 pb-1">
               <div className="flex flex-wrap gap-1">
@@ -589,8 +716,9 @@ function GlobeInner() {
             <p className="px-3 pb-3 text-[10px] leading-snug text-muted">
               Basemap NASA GIBS Blue Marble + VIIRS Black Marble · clouds GIBS GOES-East/West & Himawari band 13 ·
               radar RainViewer · quakes USGS · faults GEM GAF-DB · Copernicus Sentinel-2 cloudless by EOX (CC BY-NC-SA 4.0) ·
-              Copernicus Marine Service · events USGS, GDACS, NASA EONET, NOAA/NWS, Smithsonian GVP, NRCan, ECCC. Not an
-              official warning service.
+              Copernicus Marine Service · events USGS, GDACS, NASA EONET, NOAA/NWS, Smithsonian GVP, NRCan, ECCC · fireballs
+              and asteroid passes NASA/JPL CNEOS · launches Launch Library 2 (The Space Devs). Launch trajectories are
+              approximate. Not an official warning service.
             </p>
           </div>
         </aside>
@@ -605,11 +733,85 @@ const GLOBE_CSS = `
 @media (prefers-reduced-motion: reduce) { .globe-pulse { animation: none; } }
 `;
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Fold(props: { title: string; open: boolean; onToggle: () => void; badge?: string; children: React.ReactNode }) {
   return (
-    <div className="px-3 pt-3">
-      <p className="mb-1 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">{title}</p>
-      <div className="space-y-0.5">{children}</div>
+    <div className="border-b border-line/60 px-3 py-2">
+      <button
+        type="button"
+        onClick={props.onToggle}
+        aria-expanded={props.open}
+        className="flex w-full items-center gap-2 text-left text-[10px] font-semibold tracking-[0.14em] text-muted uppercase hover:text-cream"
+      >
+        <ChevronDown className={`size-3.5 transition ${props.open ? "" : "-rotate-90"}`} />
+        <span className="flex-1">{props.title}</span>
+        {props.badge ? <span className="font-mono tracking-normal">{props.badge}</span> : null}
+      </button>
+      {props.open ? <div className="mt-1.5 space-y-0.5">{props.children}</div> : null}
+    </div>
+  );
+}
+
+function mmss(sec: number): string {
+  const s = Math.max(0, Math.round(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function ReplayCard(props: {
+  launch: Launch;
+  track: ReturnType<typeof computeTrack>;
+  now: number;
+  onAgain: () => void;
+  onClear: () => void;
+}) {
+  const { launch: l, track } = props;
+  const land = landingText(l);
+  const landing = track.landing;
+  const upcoming = Date.parse(l.net) > props.now;
+  return (
+    <div className="mb-2 rounded-md border border-cream/40 bg-panel-2/60 p-2 text-xs">
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold leading-snug">
+            🚀 {l.vehicle} · {l.mission || l.name}
+          </p>
+          <p className="mt-0.5 text-muted">
+            {formatTorontoShort(l.net)} · {upcoming ? countdown(l.net, props.now) : l.statusName}
+          </p>
+          <p className="mt-0.5 text-muted">
+            {l.pad.name}
+            {l.pad.location ? `, ${l.pad.location}` : ""}
+            {l.orbit ? ` → ${l.orbit.name}` : ""}
+          </p>
+          <p className="mt-1">
+            <span className="mr-1 inline-block h-0.5 w-4 bg-white align-middle" /> Path (approx.: {track.basis}; orbit
+            insertion ~T+{mmss(track.insertionSec)}; altitude drawn ×3)
+          </p>
+          {landing ? (
+            <p className="mt-0.5">
+              <span className="mr-1 inline-block size-2 rotate-45 align-middle" style={{ background: landing.success === true ? "#3ddc84" : landing.success === false ? "#e23b4a" : "#9fb4c8" }} />
+              {land.text} at T+{mmss(landing.tSec)}
+              {landing.timeApprox ? " (approx.)" : ""}
+              {upcoming ? "" : ` · ${formatTorontoShort(new Date(track.launchMs + landing.tSec * 1000).toISOString())}`}
+              {landing.approx ? " · spot approx." : ""}
+            </p>
+          ) : (
+            <p className="mt-0.5 text-muted">{land.text}</p>
+          )}
+        </div>
+        <div className="flex flex-col gap-1">
+          <button type="button" className="rounded p-1 text-muted hover:text-cream" aria-label="Replay again" onClick={props.onAgain}>
+            <RotateCcw className="size-3.5" />
+          </button>
+          <button type="button" className="rounded p-1 text-muted hover:text-cream" aria-label="Clear trajectory" onClick={props.onClear}>
+            <X className="size-3.5" />
+          </button>
+        </div>
+      </div>
+      {l.webcast || l.info ? (
+        <a href={l.webcast ?? l.info ?? ""} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-cyan">
+          {l.webcast ? "Webcast" : "Mission info"} <ExternalLink className="size-3" />
+        </a>
+      ) : null}
     </div>
   );
 }

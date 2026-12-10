@@ -181,13 +181,13 @@ export const METRICS: { id: Metric; label: string; kicker: string; blurb: string
   },
 ];
 
-/** Event dot colors (map and legend). Storm is teal so lilac/purple stays reserved for snow. */
+/** Event dot colors (map and legend). Storm is teal so lilac/purple stays reserved for snow. Volcano is orange-red (VOLCANO_COLOR in src/lib/markers/categories.ts). */
 export const KIND_COLOR: Record<HazardKind, string> = {
   quake: "#e23b4a",
   flood: "#3ec6ff",
   fire: "#ff8a2a",
   storm: "#2dd4bf",
-  volcano: "#f5c518",
+  volcano: "#ff4a1c",
   drought: "#c4a574",
   landslide: "#d2c0a0",
   other: "#e8eef6",

@@ -26,6 +26,8 @@ import type { LayerPrefs } from "@/lib/atlas/store";
 import { mergeLayers, useAtlas } from "@/lib/atlas/store";
 import { locateUser } from "@/lib/atlas/locate";
 import { CYBER_COLOR, loadCyber } from "@/lib/atlas/cyber";
+import { FIREBALL_COLOR, LAUNCH_PAD_COLOR, REENTRY_COLOR } from "@/lib/markers/categories";
+import { extraMarkers, loadSpace, loadXFile } from "@/lib/markers/site";
 import { APP_TITLE } from "@/lib/brand";
 import { CopilotDock } from "./CopilotDock";
 import { Desk } from "./Desk";
@@ -112,6 +114,31 @@ function AtlasInner() {
     staleTime: 240_000,
   });
 
+  // Every X scan row + NASA fireballs + launch-day pads: the same extra markers the 3D globe shows.
+  const xQuery = useQuery({
+    queryKey: ["x-markers-all"],
+    queryFn: loadXFile,
+    refetchInterval: 300_000,
+    staleTime: 240_000,
+  });
+  const spaceQuery = useQuery({
+    queryKey: ["space"],
+    queryFn: loadSpace,
+    refetchInterval: 15 * 60_000,
+    staleTime: 10 * 60_000,
+  });
+  const [minuteNow, setMinuteNow] = useState(0);
+  useEffect(() => {
+    const tick = () => setMinuteNow(Math.floor(Date.now() / 60_000) * 60_000);
+    tick();
+    const id = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const extras = useMemo(
+    () => (minuteNow ? extraMarkers(xQuery.data, spaceQuery.data, minuteNow) : []),
+    [xQuery.data, spaceQuery.data, minuteNow],
+  );
+
   const prep = useMemo(() => (geoQuery.data ? prepareCountries(geoQuery.data) : []), [geoQuery.data]);
 
   const blendPoints = useMemo(() => {
@@ -149,6 +176,35 @@ function AtlasInner() {
   const selected = model?.countries.find((country) => country.id === selectedIso) ?? null;
 
   const layers = mergeLayers(prefs.layers);
+  const extraShown = useMemo(() => {
+    const on = (type: string): boolean => {
+      switch (type) {
+        case "cyber":
+          return false; // drawn by the cyber layer
+        case "launch":
+          return layers.launches;
+        case "fireball":
+          return layers.fireballs;
+        case "reentry":
+          return layers.reentries;
+        case "volcano":
+          return layers.volcanoes;
+        case "quake":
+          return layers.xHazards && layers.quakes;
+        case "flood":
+          return layers.xHazards && layers.floods;
+        case "fire":
+          return layers.xHazards && layers.fires;
+        case "storm":
+        case "tornado":
+          return layers.xHazards && layers.storms;
+        default:
+          return layers.xHazards && layers.other;
+      }
+    };
+    return extras.filter((m) => on(m.type));
+  }, [extras, layers.launches, layers.fireballs, layers.reentries, layers.volcanoes, layers.xHazards, layers.quakes, layers.floods, layers.fires, layers.storms, layers.other]);
+  const markerTotal = (atlasQuery.data?.events.length ?? 0) + extras.length;
 
   const nearby = useMemo(() => {
     if (!location || !model) return [];
@@ -281,6 +337,7 @@ function AtlasInner() {
         radiusKm={prefs.radiusKm}
         location={location}
         cyber={cyberQuery.data ?? []}
+        extra={extraShown}
       />
       <Desk
         radar={atlasQuery.data?.radar ?? null}
@@ -442,6 +499,21 @@ function AtlasInner() {
                 <span className="size-2 rounded-full" style={{ background: CYBER_COLOR }} />
                 Cyber attack
               </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="size-2 rounded-full" style={{ background: FIREBALL_COLOR }} />
+                Fireball
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="size-2 rounded-full" style={{ background: REENTRY_COLOR }} />
+                Re-entry
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <svg viewBox="0 0 10 10" className="size-2.5" aria-hidden>
+                  <path d="M1 1.5h8L5 9z" fill={LAUNCH_PAD_COLOR} stroke="#fff" strokeWidth="0.8" />
+                </svg>
+                Launch today
+              </span>
+              {markerTotal ? <span>· {markerTotal} markers</span> : null}
             </span>
             <button type="button" className="chip h-8 px-2" data-on={radarPlay ? "true" : "false"} onClick={() => setRadarPlay((play) => !play)}>
               Radar {radarPlay ? "playing" : "paused"}
@@ -478,6 +550,10 @@ function AtlasInner() {
               on={layers.cyber}
               onClick={() => toggleLayer("cyber")}
             />
+            <LayerRow label="Other X scan hazards" on={layers.xHazards} onClick={() => toggleLayer("xHazards")} />
+            <LayerRow label="Fireballs & meteorites" on={layers.fireballs} onClick={() => toggleLayer("fireballs")} />
+            <LayerRow label="Rocket launches (launch day)" on={layers.launches} onClick={() => toggleLayer("launches")} />
+            <LayerRow label="Re-entries" on={layers.reentries} onClick={() => toggleLayer("reentries")} />
             <LayerRow label="Alert radius" on={layers.radius} onClick={() => toggleLayer("radius")} />
           </div>
           <p className="mt-2 text-xs text-muted">
@@ -485,7 +561,8 @@ function AtlasInner() {
             Amber faults are active. Gray dashed faults last moved before the Holocene. GEM Global Active Faults.
           </p>
           <p className="mt-2 text-xs text-muted">
-            Cyber attacks (magenta) come from the daily 5 am scan, placed at the targeted organization or country.
+            Cyber attacks (magenta) come from the daily 5 am scan, placed at the targeted organization or country. Fireballs
+            (yellow) are NASA CNEOS detections from the past year. Launch-day pads (red triangles) come from Launch Library 2.
           </p>
           <p className="mt-2 text-xs text-muted">
             Clouds are NOAA/NASA GOES GeoColor, about 20–40 minutes behind the satellite. East covers Canada and the Atlantic. West covers the Pacific. Rain radar stays on top.

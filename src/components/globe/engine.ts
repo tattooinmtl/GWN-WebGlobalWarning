@@ -19,7 +19,9 @@ import {
   stitchMercatorWorld,
   type TileBox,
 } from "@/lib/globe/tiles";
-import { LEVEL_STYLE, TYPE_COLOR, TYPE_GLYPH, type GlobeMarker, type WarnLevel } from "@/lib/globe/events";
+import { LEVEL_STYLE, TYPE_COLOR, TYPE_EMOJI, TYPE_GLYPH, type GlobeMarker, type WarnLevel } from "@/lib/globe/events";
+import { LAUNCH_COLOR, LAUNCH_PAD_COLOR } from "@/lib/markers/categories";
+import { positionAt, type LaunchTrack } from "@/lib/space/trajectory";
 
 export type OverlayId = "clouds" | "precip" | "quakeHeat" | "sst";
 export type LayerState = "off" | "loading" | "ok" | "error";
@@ -202,35 +204,121 @@ function iconCanvas(type: string, level: WarnLevel): HTMLCanvasElement {
   c.width = 128;
   c.height = 128;
   const ctx = c.getContext("2d")!;
+  // Launch pads: red inverted triangle (white glow = the launch category color).
+  if (type === "launch") {
+    const glow = ctx.createRadialGradient(64, 60, 8, 64, 60, 62);
+    glow.addColorStop(0, `${LAUNCH_COLOR}aa`);
+    glow.addColorStop(1, `${LAUNCH_COLOR}00`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.beginPath();
+    ctx.moveTo(20, 30);
+    ctx.lineTo(108, 30);
+    ctx.lineTo(64, 106);
+    ctx.closePath();
+    ctx.fillStyle = LAUNCH_PAD_COLOR;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    return c;
+  }
   const color = TYPE_COLOR[type] ?? LEVEL_STYLE[level].color;
   const glow = ctx.createRadialGradient(64, 64, 10, 64, 64, 62);
   glow.addColorStop(0, `${color}cc`);
   glow.addColorStop(1, `${color}00`);
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 128, 128);
-  // Warning-sign shape for orange/red, round badge otherwise.
+  // Warning-sign shape for orange/red, round badge otherwise; the category emoji sits inside.
+  const tri = level === "orange" || level === "red";
   ctx.beginPath();
-  if (level === "orange" || level === "red") {
-    ctx.moveTo(64, 20);
-    ctx.lineTo(106, 96);
-    ctx.lineTo(22, 96);
+  if (tri) {
+    ctx.moveTo(64, 14);
+    ctx.lineTo(112, 100);
+    ctx.lineTo(16, 100);
     ctx.closePath();
   } else {
-    ctx.arc(64, 64, 30, 0, Math.PI * 2);
+    ctx.arc(64, 64, 34, 0, Math.PI * 2);
   }
   ctx.fillStyle = color;
   ctx.fill();
   ctx.lineWidth = 6;
-  ctx.strokeStyle = "#070b12";
+  // Category-colored markers keep the warning level visible in the outline.
+  ctx.strokeStyle = TYPE_COLOR[type] && level !== "green" ? LEVEL_STYLE[level].color : "#070b12";
   ctx.stroke();
-  ctx.fillStyle = "#070b12";
-  ctx.font = "bold 34px 'IBM Plex Sans', system-ui, sans-serif";
+  const emoji = TYPE_EMOJI[type];
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  const glyph = level === "orange" || level === "red" ? "!" : (TYPE_GLYPH[type] ?? "!");
-  ctx.fillText(glyph, 64, level === "orange" || level === "red" ? 74 : 66);
+  if (emoji) {
+    ctx.font = `${tri ? 36 : 40}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif`;
+    ctx.fillText(emoji, 64, tri ? 72 : 66);
+  } else {
+    ctx.fillStyle = "#070b12";
+    ctx.font = "bold 34px 'IBM Plex Sans', system-ui, sans-serif";
+    ctx.fillText(TYPE_GLYPH[type] ?? "!", 64, tri ? 74 : 66);
+  }
   return c;
 }
+
+/** Booster landing icon: diamond — green landed, red lost, grey unknown/upcoming. */
+function landingCanvas(success: boolean | null): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d")!;
+  const color = success === true ? "#3ddc84" : success === false ? "#e23b4a" : "#9fb4c8";
+  ctx.beginPath();
+  ctx.moveTo(32, 6);
+  ctx.lineTo(58, 32);
+  ctx.lineTo(32, 58);
+  ctx.lineTo(6, 32);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#070b12";
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(32, 32, 7, 0, Math.PI * 2);
+  ctx.fillStyle = "#070b12";
+  ctx.fill();
+  return c;
+}
+
+function dotCanvas(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d")!;
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,255,255,1)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.95)");
+  g.addColorStop(0.6, "rgba(255,90,60,0.45)");
+  g.addColorStop(1, "rgba(255,90,60,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  return c;
+}
+
+/** Trajectory altitude is drawn ×3 so a 200 km orbit clears the globe visibly. */
+const ALT_EXAGGERATION = 3;
+
+function trackXYZ(p: { lat: number; lon: number; altKm: number }): THREE.Vector3 {
+  return new THREE.Vector3(...latLonToXYZ(p.lat, p.lon, 1.002 + (p.altKm / 6371) * ALT_EXAGGERATION));
+}
+
+export type TrackMode = "live" | "replay";
+
+type TrackObj = {
+  id: string;
+  track: LaunchTrack;
+  mode: TrackMode;
+  startedAt: number;
+  replayMs: number;
+  line: THREE.Line;
+  booster: THREE.Line | null;
+  dot: THREE.Sprite;
+  landing: THREE.Sprite | null;
+  total: number;
+};
 
 type MarkerObj = {
   marker: GlobeMarker;
@@ -280,6 +368,10 @@ export class GlobeEngine {
   private downAt: { x: number; y: number } | null = null;
   private selected: string | null = null;
   private userRoot: THREE.Group | null = null;
+  private trackRoot = new THREE.Group();
+  private tracks: TrackObj[] = [];
+  private dotTex: THREE.Texture | null = null;
+  private landingTex = new Map<string, THREE.Texture>();
   timeOverride: Date | null = null;
 
   constructor(
@@ -391,6 +483,7 @@ export class GlobeEngine {
 
     this.markerRoot.renderOrder = 10;
     this.scene.add(this.markerRoot);
+    this.scene.add(this.trackRoot);
 
     this.updateSky(true);
     void this.loadBase();
@@ -816,6 +909,116 @@ export class GlobeEngine {
     this.scheduleZoomTiles();
   }
 
+  // ---------- launch trajectories ----------
+
+  /**
+   * Show launch trajectories. "live": the line grows from the pad with the real clock (T-0 → orbit insertion →
+   * orbit) and a dot rides the tip. "replay": the whole flight is replayed in ~12 s, then stays drawn solid.
+   */
+  setTracks(list: { track: LaunchTrack; mode: TrackMode }[]) {
+    for (const t of this.tracks) {
+      this.trackRoot.remove(t.line, t.dot);
+      t.line.geometry.dispose();
+      (t.line.material as THREE.Material).dispose();
+      (t.dot.material as THREE.Material).dispose();
+      if (t.booster) {
+        this.trackRoot.remove(t.booster);
+        t.booster.geometry.dispose();
+        (t.booster.material as THREE.Material).dispose();
+      }
+      if (t.landing) {
+        this.trackRoot.remove(t.landing);
+        (t.landing.material as THREE.Material).dispose();
+      }
+    }
+    this.tracks = [];
+    if (!this.dotTex) this.dotTex = canvasTexture(dotCanvas());
+    for (const { track, mode } of list) {
+      const pts = track.points.map(trackXYZ);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat =
+        mode === "live"
+          ? new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.012, gapSize: 0.008, transparent: true, opacity: 0.95 })
+          : new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 });
+      const line = new THREE.Line(geo, mat);
+      if (mode === "live") line.computeLineDistances();
+      line.renderOrder = 13;
+      geo.setDrawRange(0, 0);
+      const dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.dotTex, transparent: true, depthWrite: false }));
+      dot.renderOrder = 14;
+      dot.visible = false;
+      let booster: THREE.Line | null = null;
+      let landing: THREE.Sprite | null = null;
+      if (track.landing) {
+        const sep = positionAt(track, track.separationSec);
+        const end = { lat: track.landing.lat, lon: track.landing.lon, altKm: 0 };
+        const arc: THREE.Vector3[] = [];
+        for (let i = 0; i <= 32; i += 1) {
+          const f = i / 32;
+          // Coast up a little after separation, then fall to the landing spot.
+          const lat = sep.lat + (end.lat - sep.lat) * f;
+          let dLon = end.lon - sep.lon;
+          if (dLon > 180) dLon -= 360;
+          if (dLon < -180) dLon += 360;
+          const altKm = sep.altKm * (1 - f) + Math.sin(Math.PI * f) * sep.altKm * 0.6;
+          arc.push(trackXYZ({ lat, lon: sep.lon + dLon * f, altKm }));
+        }
+        booster = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(arc),
+          new THREE.LineDashedMaterial({ color: 0xffb020, dashSize: 0.006, gapSize: 0.006, transparent: true, opacity: 0.85 }),
+        );
+        booster.computeLineDistances();
+        booster.renderOrder = 13;
+        booster.visible = false;
+        this.trackRoot.add(booster);
+        const key = String(track.landing.success);
+        let tex = this.landingTex.get(key);
+        if (!tex) {
+          tex = canvasTexture(landingCanvas(track.landing.success));
+          this.landingTex.set(key, tex);
+        }
+        landing = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+        landing.position.copy(trackXYZ({ ...end, altKm: 4 }));
+        landing.renderOrder = 14;
+        landing.visible = false;
+        this.trackRoot.add(landing);
+      }
+      this.trackRoot.add(line, dot);
+      this.tracks.push({ id: track.id, track, mode, startedAt: performance.now(), replayMs: 12_000, line, booster, dot, landing, total: pts.length });
+    }
+  }
+
+  /** Mission time (s after liftoff) a track is showing right now. */
+  private trackTime(t: TrackObj): number {
+    if (t.mode === "live") return ((this.timeOverride?.getTime() ?? Date.now()) - t.track.launchMs) / 1000;
+    // Replay: first 40% of the time covers the ascent, the rest the orbit.
+    const f = Math.min(1, (performance.now() - t.startedAt) / t.replayMs);
+    const ins = t.track.insertionSec;
+    return f < 0.4 ? (f / 0.4) * ins : ins + ((f - 0.4) / 0.6) * (t.track.endSec - ins);
+  }
+
+  private updateTracks(k: number) {
+    for (const t of this.tracks) {
+      const sec = this.trackTime(t);
+      const pts = t.track.points;
+      let n = 0;
+      while (n < pts.length && pts[n].t <= sec) n += 1;
+      t.line.geometry.setDrawRange(0, n);
+      const flying = sec >= 0 && (t.mode === "replay" ? sec < t.track.endSec : sec < Math.max(t.track.endSec, 3 * 3600));
+      t.dot.visible = flying && sec >= 0;
+      if (t.dot.visible) {
+        // Live: keep riding the orbit after the drawn track ends (approximate ground track).
+        t.dot.position.copy(trackXYZ(sec <= t.track.endSec ? positionAt(t.track, sec) : t.track.at(sec)));
+        t.dot.scale.setScalar(0.035 * k + 0.012);
+      }
+      if (t.booster) t.booster.visible = sec >= t.track.separationSec;
+      if (t.landing) {
+        t.landing.visible = sec >= (t.track.landing?.tSec ?? 0);
+        t.landing.scale.setScalar(0.03 * k + 0.012);
+      }
+    }
+  }
+
   // ---------- picking ----------
 
   private onDown = (e: PointerEvent) => {
@@ -921,6 +1124,7 @@ export class GlobeEngine {
       const sprite = this.userRoot.children[0] as THREE.Sprite | undefined;
       if (sprite) sprite.scale.setScalar(0.06 * k + 0.03);
     }
+    this.updateTracks(k);
     this.renderer.render(this.scene, this.camera);
   };
 
@@ -935,6 +1139,7 @@ export class GlobeEngine {
 
   dispose() {
     this.disposed = true;
+    this.setTracks([]);
     this.setUserLocation(null);
     cancelAnimationFrame(this.frame);
     if (this.zoomTimer) clearTimeout(this.zoomTimer);

@@ -1,4 +1,6 @@
 import type { DisasterEvent } from "@/lib/disasters/types";
+import { CATEGORIES, CYBER_COLOR as CAT_CYBER_COLOR } from "@/lib/markers/categories";
+import { parseXFile } from "@/lib/markers/site";
 
 /** Warning level used by every globe marker (pulse speed, size and color follow it). */
 export type WarnLevel = "green" | "yellow" | "orange" | "red";
@@ -30,39 +32,39 @@ export type GlobeMarker = {
   detail?: string;
 };
 
+/** Text glyph used when an emoji is not wanted (kept for older callers). */
 export const TYPE_GLYPH: Record<string, string> = {
   quake: "≋",
   flood: "≈",
   fire: "▲",
   storm: "@",
+  tornado: "ꝏ",
   volcano: "▲",
+  heat: "☼",
+  cold: "*",
   drought: "☼",
   landslide: "◣",
   cyber: "#",
+  fireball: "✶",
+  reentry: "↘",
+  launch: "▼",
   x: "𝕏",
   other: "!",
 };
 
+/** Emoji per category (shared with the 2D map via src/lib/markers/categories.ts). */
 export const TYPE_EMOJI: Record<string, string> = {
-  quake: "🌐",
-  flood: "🌊",
-  fire: "🔥",
-  storm: "🌀",
-  volcano: "🌋",
-  drought: "☀️",
-  landslide: "⛰️",
-  cyber: "💻",
+  ...Object.fromEntries(CATEGORIES.map((c) => [c.id, c.emoji])),
   x: "𝕏",
-  other: "⚠️",
 };
 
 /** Same magenta as the 2D map's cyber layer (src/lib/atlas/cyber.ts). */
-export const CYBER_COLOR = "#d000ff";
+export const CYBER_COLOR = CAT_CYBER_COLOR;
 
 /** Types drawn in their own color instead of the warning-level color (level still sets size, shape and pulse). */
-export const TYPE_COLOR: Record<string, string> = {
-  cyber: CYBER_COLOR,
-};
+export const TYPE_COLOR: Record<string, string> = Object.fromEntries(
+  CATEGORIES.filter((c) => c.color).map((c) => [c.id, c.color as string]),
+);
 
 export function quakeLevel(mag: number): WarnLevel {
   if (mag >= 6.5) return "red";
@@ -98,38 +100,9 @@ export function fromDisaster(e: DisasterEvent): GlobeMarker {
   };
 }
 
-const LEVEL_SET = new Set<string>(LEVELS);
-
-/** Validate entries of the static X markers file; bad rows are skipped, never thrown. */
+/** Validate entries of the static X markers file; bad rows are skipped, never thrown. Types are normalized. */
 export function parseXMarkers(json: unknown): GlobeMarker[] {
-  const rows = Array.isArray(json)
-    ? json
-    : json && typeof json === "object" && Array.isArray((json as { markers?: unknown }).markers)
-      ? (json as { markers: unknown[] }).markers
-      : [];
-  const out: GlobeMarker[] = [];
-  for (const raw of rows) {
-    if (!raw || typeof raw !== "object") continue;
-    const r = raw as Record<string, unknown>;
-    const lat = Number(r.lat);
-    const lon = Number(r.lon);
-    const level = String(r.level ?? "").toLowerCase();
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
-    if (typeof r.id !== "string" || typeof r.title !== "string") continue;
-    const time = typeof r.time === "string" && !Number.isNaN(Date.parse(r.time)) ? r.time : new Date().toISOString();
-    out.push({
-      id: `x:${r.id}`,
-      title: r.title.slice(0, 200),
-      lat,
-      lon,
-      level: LEVEL_SET.has(level) ? (level as WarnLevel) : "yellow",
-      type: typeof r.type === "string" && r.type ? r.type.slice(0, 24) : "x",
-      source_url: typeof r.source_url === "string" && /^https?:\/\//.test(r.source_url) ? r.source_url : "",
-      time,
-      source: "X scan",
-    });
-  }
-  return out;
+  return parseXFile(json);
 }
 
 export const WINDOWS = [

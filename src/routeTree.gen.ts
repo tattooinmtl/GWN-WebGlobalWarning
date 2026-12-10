@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CopernicusRouteImport } from './routes/copernicus'
 import { Route as GlobeRouteImport } from './routes/globe'
 import { Route as ApiCmemsRouteImport } from './routes/api/cmems'
+import { Route as ApiSpaceRouteImport } from './routes/api/space'
 import { Route as ApiVisitorPlaceRouteImport } from './routes/api/visitor-place'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const ApiCmemsRoute = ApiCmemsRouteImport.update({
   path: '/api/cmems',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSpaceRoute = ApiSpaceRouteImport.update({
+  id: '/api/space',
+  path: '/api/space',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiVisitorPlaceRoute = ApiVisitorPlaceRouteImport.update({
   id: '/api/visitor-place',
   path: '/api/visitor-place',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/copernicus': typeof CopernicusRoute
   '/globe': typeof GlobeRoute
   '/api/cmems': typeof ApiCmemsRoute
+  '/api/space': typeof ApiSpaceRoute
   '/api/visitor-place': typeof ApiVisitorPlaceRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/copernicus': typeof CopernicusRoute
   '/globe': typeof GlobeRoute
   '/api/cmems': typeof ApiCmemsRoute
+  '/api/space': typeof ApiSpaceRoute
   '/api/visitor-place': typeof ApiVisitorPlaceRoute
 }
 export interface FileRoutesById {
@@ -61,20 +69,33 @@ export interface FileRoutesById {
   '/copernicus': typeof CopernicusRoute
   '/globe': typeof GlobeRoute
   '/api/cmems': typeof ApiCmemsRoute
+  '/api/space': typeof ApiSpaceRoute
   '/api/visitor-place': typeof ApiVisitorPlaceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/copernicus' | '/globe' | '/api/cmems' | '/api/visitor-place'
+    | '/'
+    | '/copernicus'
+    | '/globe'
+    | '/api/cmems'
+    | '/api/space'
+    | '/api/visitor-place'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/copernicus' | '/globe' | '/api/cmems' | '/api/visitor-place'
+  to:
+    | '/'
+    | '/copernicus'
+    | '/globe'
+    | '/api/cmems'
+    | '/api/space'
+    | '/api/visitor-place'
   id:
     | '__root__'
     | '/'
     | '/copernicus'
     | '/globe'
     | '/api/cmems'
+    | '/api/space'
     | '/api/visitor-place'
   fileRoutesById: FileRoutesById
 }
@@ -83,6 +104,7 @@ export interface RootRouteChildren {
   CopernicusRoute: typeof CopernicusRoute
   GlobeRoute: typeof GlobeRoute
   ApiCmemsRoute: typeof ApiCmemsRoute
+  ApiSpaceRoute: typeof ApiSpaceRoute
   ApiVisitorPlaceRoute: typeof ApiVisitorPlaceRoute
 }
 
@@ -116,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCmemsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/space': {
+      id: '/api/space'
+      path: '/api/space'
+      fullPath: '/api/space'
+      preLoaderRoute: typeof ApiSpaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/visitor-place': {
       id: '/api/visitor-place'
       path: '/api/visitor-place'
@@ -131,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   CopernicusRoute: CopernicusRoute,
   GlobeRoute: GlobeRoute,
   ApiCmemsRoute: ApiCmemsRoute,
+  ApiSpaceRoute: ApiSpaceRoute,
   ApiVisitorPlaceRoute: ApiVisitorPlaceRoute,
 }
 export const routeTree = rootRouteImport

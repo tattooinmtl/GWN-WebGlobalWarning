@@ -17,6 +17,14 @@ export type LayerPrefs = {
   faultsDormant: boolean;
   /** Cyber attacks from the daily scan (type "cyber" in public/data/x-markers.json). */
   cyber: boolean;
+  /** Other hazard rows from the daily X scan (storms, floods, heat, cold, tornadoes…). */
+  xHazards: boolean;
+  /** NASA CNEOS fireballs + X scan meteor/meteorite reports. */
+  fireballs: boolean;
+  /** Launch-day pads (red inverted triangles). */
+  launches: boolean;
+  /** Space debris / rocket body re-entries (X scan). */
+  reentries: boolean;
 };
 
 export type Prefs = {
@@ -86,6 +94,10 @@ const defaultLayers: LayerPrefs = {
   faultsActive: true,
   faultsDormant: true,
   cyber: true,
+  xHazards: true,
+  fireballs: true,
+  launches: true,
+  reentries: true,
 };
 
 export function mergeLayers(layers?: Partial<LayerPrefs> | null): LayerPrefs {
