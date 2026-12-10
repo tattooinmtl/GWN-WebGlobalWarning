@@ -112,12 +112,12 @@ export async function runAnalyst(input: {
 
   if (input.minimaxKey) {
     try {
-      const text = await minimax(input.minimaxKey, "MiniMax-M3.1-Flash-Preview", messages);
-      return { ok: true, text, model: "MiniMax-M3.1-Flash-Preview" };
+      const text = await minimax(input.minimaxKey, "MiniMax-M4", messages);
+      return { ok: true, text, model: "MiniMax-M4" };
     } catch {
       try {
-        const text = await minimax(input.minimaxKey, "MiniMax-M3", messages);
-        return { ok: true, text, model: "MiniMax-M3" };
+        const text = await minimax(input.minimaxKey, "MiniMax-M3.1-Flash", messages);
+        return { ok: true, text, model: "MiniMax-M3.1-Flash" };
       } catch (err) {
         const reason = err instanceof Error ? err.message : "failed";
         if (!process.env.XAI_API_KEY) {

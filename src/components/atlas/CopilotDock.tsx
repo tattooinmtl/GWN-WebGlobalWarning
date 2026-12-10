@@ -163,7 +163,7 @@ export function CopilotDock({ context, headlines, spaceWeather, countries, metri
       <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-3">
         <div>
           <p className="font-display text-2xl leading-none tracking-wide">Agent</p>
-          <p className="text-xs text-muted">{minimaxKey ? "MiniMax M3.1, M3 fallback" : "Built-in analyst, or add MiniMax"}</p>
+          <p className="text-xs text-muted">{minimaxKey ? "MiniMax M4, M3.1 Flash fallback" : "Built-in analyst, or add MiniMax"}</p>
         </div>
         <div className="flex gap-1">
           <button type="button" className="chip h-9" data-on={tab === "ask" ? "true" : "false"} onClick={() => setTab("ask")}>
