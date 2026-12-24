@@ -508,11 +508,23 @@ test("escapes host-derived values in the install page", () => {
   assert.equal(html.includes("<script>alert(1)</script>"), false);
 });
 
-test("renders the manifest with the per-app name", () => {
-  const manifest = JSON.parse(renderWebManifest("wild-race.grok.me"));
-  assert.equal(manifest.name, "Wild Race");
-  assert.equal(manifest.short_name, "Wild Race");
-  assert.equal(manifest.icons[0].src, "/__grok/icon-180.png");
+test("renders the GWN manifest with all icon sizes", () => {
+  for (const host of ["wild-race.grok.me", "gwn-web-global-warning.vercel.app", "localhost:8080"]) {
+    const manifest = JSON.parse(renderWebManifest(host));
+    assert.equal(manifest.name, "Global Warning Networks");
+    assert.equal(manifest.short_name, "GWN");
+    assert.equal(manifest.background_color, "#070b12");
+    assert.equal(manifest.theme_color, "#070b12");
+    assert.deepEqual(
+      manifest.icons.map((icon) => [icon.src, icon.sizes, icon.purpose]),
+      [
+        ["/__grok/icon-180.png", "180x180", "any"],
+        ["/__grok/icon-192.png", "192x192", "any"],
+        ["/__grok/icon-512.png", "512x512", "any"],
+        ["/__grok/icon-maskable-512.png", "512x512", "maskable"],
+      ],
+    );
+  }
 });
 
 // Tripwires: the deployed-app path only works if Nitro scans server/ — an
@@ -529,7 +541,9 @@ test("nitro middleware and its bundled assets exist", () => {
   assert.match(middleware, /install-page\.html\?raw/);
   assert.match(middleware, /virtual:grok-og-identity/);
   readFileSync(join(TEMPLATE_ROOT, "scripts/install-page.html"));
-  readFileSync(join(TEMPLATE_ROOT, "public/__grok/icon-180.png"));
+  for (const icon of ["icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]) {
+    readFileSync(join(TEMPLATE_ROOT, "public/__grok", icon));
+  }
   readFileSync(join(TEMPLATE_ROOT, "public/__grok/install/styles.css"));
 });
 
